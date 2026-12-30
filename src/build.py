@@ -24,8 +24,8 @@ EN = dict(
            "I build with AI coding tools and I’m open about that. They make me faster. They don’t decide what goes live: tests, a staging copy and my own check in the browser do."],
     skills_h="What I look after",
     skills=[("Servers and hosting", "Ubuntu VPS, Docker, reverse proxies, cPanel, Cloudflare, DNS, HTTPS.", "Wrote a setup script that takes a fresh Ubuntu VPS to firewall, automatic security updates and Docker in one command."),
-            ("Code", "Next.js, React, TypeScript, WordPress, MariaDB, Supabase, Electron for Windows apps.", "Rebuilt an architecture studio’s WordPress site in Next.js, with an admin panel its staff use to publish projects."),
-            ("AWS and DevOps, junior level", "GitHub Actions for tests and builds. Learning EC2, S3, IAM, Lambda and Terraform.", "Updated a Python Lambda that turns monitoring data into a report and saves it to S3. A colleague wrote the Terraform around it, and I’m learning from that code."),
+            ("Code", "Node.js, TypeScript, Python, Bash and SQL. Next.js and React for the web, WordPress, Electron for Windows apps, MariaDB and Supabase for data.", "Rebuilt an architecture studio’s WordPress site in Next.js, with an admin panel its staff use to publish projects."),
+            ("AWS and DevOps, junior level", "GitHub Actions for tests and builds. Learning EC2, S3, IAM, Lambda, Terraform and Ansible.", "Updated a Python Lambda that turns monitoring data into a report and saves it to S3. A colleague wrote the Terraform and Ansible around it, and I’m learning from that code."),
             ("Security", "Firewalls, two-factor sign-in, access rights, SPF, DKIM and DMARC for email. Testing Wazuh.", "Found a mail-signing key in DNS that no longer matched the server, a fault that can send a company’s email to spam."),
             ("Monitoring", "Grafana, Prometheus, Loki, alerts to Telegram.", "Slowed a 42-panel network dashboard from a refresh every 5 seconds to every minute, because the monitoring itself had become the load."),
             ("Office network", "MikroTik routers, VLANs, WireGuard VPN, UniFi Wi-Fi.", "Tracked a fault where only Windows laptops lost internet on one network, ruling out the line and the router first."),
@@ -61,8 +61,8 @@ VI = dict(
            "Tôi làm việc cùng công cụ AI và nói thẳng điều đó. AI giúp tôi nhanh hơn, nhưng không quyết định thứ gì được lên thật. Việc đó dựa vào kiểm thử, bản chạy thử và chính tôi mở trình duyệt ra xem."],
     skills_h="Những gì tôi phụ trách",
     skills=[("Máy chủ và hosting", "VPS Ubuntu, Docker, reverse proxy, cPanel, Cloudflare, DNS, HTTPS.", "Viết script đưa một VPS Ubuntu mới tinh đến lúc có tường lửa, tự cập nhật bảo mật và Docker chỉ bằng một lệnh."),
-            ("Code", "Next.js, React, TypeScript, WordPress, MariaDB, Supabase, Electron cho ứng dụng Windows.", "Viết lại website WordPress của một studio kiến trúc bằng Next.js, kèm trang quản trị để nhân viên tự đăng dự án."),
-            ("AWS và DevOps, mức fresher", "GitHub Actions để chạy kiểm thử và build. Đang học EC2, S3, IAM, Lambda và Terraform.", "Cập nhật một hàm Lambda viết bằng Python, chuyển dữ liệu giám sát thành báo cáo rồi lưu vào S3. Phần Terraform do đồng nghiệp viết, và tôi đang học từ chính code đó."),
+            ("Code", "Node.js, TypeScript, Python, Bash và SQL. Next.js và React cho web, WordPress, Electron cho ứng dụng Windows, MariaDB và Supabase cho dữ liệu.", "Viết lại website WordPress của một studio kiến trúc bằng Next.js, kèm trang quản trị để nhân viên tự đăng dự án."),
+            ("AWS và DevOps, mức fresher", "GitHub Actions để chạy kiểm thử và build. Đang học EC2, S3, IAM, Lambda, Terraform và Ansible.", "Cập nhật một hàm Lambda viết bằng Python, chuyển dữ liệu giám sát thành báo cáo rồi lưu vào S3. Phần Terraform và Ansible do đồng nghiệp viết, và tôi đang học từ chính code đó."),
             ("Bảo mật", "Tường lửa, đăng nhập hai lớp, phân quyền, SPF, DKIM và DMARC cho email. Đang thử nghiệm Wazuh.", "Tìm ra khóa ký email trên DNS không còn khớp với máy chủ, lỗi có thể khiến email công ty rơi vào thư rác."),
             ("Giám sát", "Grafana, Prometheus, Loki, cảnh báo qua Telegram.", "Giảm nhịp tải của bảng theo dõi mạng 42 ô từ 5 giây xuống 1 phút một lần, vì chính việc giám sát đã trở thành gánh nặng."),
             ("Mạng văn phòng", "Router MikroTik, VLAN, VPN WireGuard, Wi-Fi UniFi.", "Truy lỗi chỉ laptop Windows mất internet trên một mạng, bắt đầu bằng việc loại trừ đường truyền và router."),
@@ -162,7 +162,7 @@ def page(t):
 <a class="skip" href="#about">{e(t['skip'])}</a>
 <header class="wrap">
 <nav><ul>{''.join(f'<li><a href="#{i}">{e(n)}</a></li>' for i, n in t['nav'])}</ul>
-<div class="langs"><a href="{en_href}" lang="en" hreflang="en"{cur('en')}>English</a><a href="{vi_href}" lang="vi" hreflang="vi"{cur('vi')}>Tiếng Việt</a></div></nav>
+<div class="langs"><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
 <div class="hero">
 <div><h1>Vu Le Thanh</h1>
 <p class="lead">{e(t['lead'])}</p>

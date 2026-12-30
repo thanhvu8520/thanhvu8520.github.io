@@ -11,7 +11,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 nav{display:flex;justify-content:space-between;gap:24px;padding-block:24px;font:400 14.5px/1.4 var(--mono)}
 nav ul{display:flex;gap:28px;list-style:none;padding:0}
 nav a{color:var(--muted);text-decoration:none}nav a:hover,nav [aria-current]{color:var(--text)}
-.langs{display:flex;gap:14px}
+.langs{display:flex;gap:4px;margin:-10px}.langs a{padding:10px}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center;min-height:min(780px,calc(100vh - 68px));padding-block:24px 64px}
 h1{font:500 clamp(42px,6.1vw,84px)/1 var(--mono);letter-spacing:-.065em;word-spacing:-.22em;margin-bottom:28px}
