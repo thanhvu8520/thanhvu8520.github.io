@@ -51,10 +51,16 @@ EN = dict(
     model_h="A sample setup for a business website",
     model_intro="This is what I would propose for a company that depends on its website. It is an example, not a client’s system.",
     d=dict(alt="Visitors pass through Cloudflare to the live server, which holds the HTTPS proxy, the website and the database. New code is tested, goes to a staging copy, and reaches the live server after the client approves. The live server sends backups to another provider and is monitored.",
-           v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["DNS, caching,", "blocks bad traffic"]), live="Live server", live2="key-only sign-in, web ports only",
+           v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["DNS, caching,", "blocks bad traffic"]), live="Live server", live2="key sign-in over VPN, web ports only",
            px=("HTTPS proxy", ["certificates"]), app=("Website", ["in Docker"]), db=("Database", ["not public"]), bk=("Backups", ["daily, encrypted,", "another provider"]),
-           git=("New code", ["on GitHub"]), ci=("Tests, build", ["run by themselves"]), st=("Staging copy", ["same setup, private address"]), ok="you approve", short=["alerts to me", "and to you"], mon=("Monitoring", ["downtime, disk, certificate:", "alerts to me and to you"])),
+           git=("New code", ["on GitHub"]), ci=("Tests, build", ["automatic, with a", "security scan"]), st=("Staging copy", ["same setup, private address"]), ok="you approve", short=["alerts to me", "and to you"], mon=("Monitoring", ["downtime, disk, certificate:", "alerts to me and to you"])),
     model=["Filters bad traffic before it reaches the server.", "Each part runs separately.", "The database is closed to the internet.", "You see every change before it goes live.", "Restores are tested, not only backups.", "Alerts for downtime, disk space and certificates."],
+    sec_h="Security, layer by layer",
+    sec=[("Edge", "Cloudflare blocks attack traffic and repeated sign-in attempts. The server accepts web traffic only from Cloudflare."),
+         ("Server", "No password sign-in. Admin access only through a VPN, and security updates install themselves."),
+         ("Website", "Two-factor sign-in for admins. Passwords and keys are kept out of the code."),
+         ("Data", "The website’s database account has only the rights it needs. One backup copy can’t be deleted from the server."),
+         ("If something happens", "Alerts for unusual sign-ins and changed files. Then isolate, restore, replace the keys and report to you.")],
     work_h="Some things I’ve built", work_intro="Six live websites, for a sense of my style and the kind of businesses I’ve worked with. On the WordPress sites I did all of it: design, build, hosting and maintenance.",
     work=["Architecture visualisation studio. Next.js, admin panel, hosting, backups.", "Vietnamese restaurant in New Zealand. WordPress.", "Interior design in Vietnam. WordPress.",
           "Accountants for small businesses in Australia. WordPress.", "Environmental and solar contractor in Da Nang. WordPress.", "Film production for hotels and resorts in Vietnam. WordPress."],
@@ -99,10 +105,16 @@ VI = dict(
     model_h="Mô hình mẫu cho website doanh nghiệp",
     model_intro="Cách tôi sẽ đề xuất cho một công ty sống nhờ website. Đây là ví dụ, không phải hệ thống của khách hàng nào.",
     d=dict(alt="Khách truy cập đi qua Cloudflare tới máy chủ chính, nơi có proxy HTTPS, website và cơ sở dữ liệu. Code mới được kiểm thử, lên bản chạy thử, và chỉ lên máy chủ chính khi khách hàng duyệt. Máy chủ chính gửi backup sang nhà cung cấp khác và được giám sát.",
-           v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["DNS, bộ nhớ đệm,", "chặn truy cập xấu"]), live="Máy chủ chính", live2="đăng nhập bằng khóa, chỉ mở cổng web",
+           v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["DNS, bộ nhớ đệm,", "chặn truy cập xấu"]), live="Máy chủ chính", live2="vào bằng khóa qua VPN, chỉ mở cổng web",
            px=("Proxy HTTPS", ["chứng chỉ"]), app=("Website", ["trong Docker"]), db=("Dữ liệu", ["chỉ nội bộ"]), bk=("Backup", ["hằng ngày, mã hóa,", "nhà cung cấp khác"]),
-           git=("Code mới", ["trên GitHub"]), ci=("Kiểm thử, build", ["chạy tự động"]), st=("Bản chạy thử", ["cấu hình giống hệt, địa chỉ riêng"]), ok="bạn duyệt", short=["báo cho tôi", "và bạn"], mon=("Giám sát", ["web, ổ đĩa, chứng chỉ:", "báo cho tôi và bạn"])),
+           git=("Code mới", ["trên GitHub"]), ci=("Kiểm thử, build", ["tự động, kèm", "quét lỗ hổng"]), st=("Bản chạy thử", ["cấu hình giống hệt, địa chỉ riêng"]), ok="bạn duyệt", short=["báo cho tôi", "và bạn"], mon=("Giám sát", ["web, ổ đĩa, chứng chỉ:", "báo cho tôi và bạn"])),
     model=["Lọc truy cập xấu trước khi tới máy chủ.", "Mỗi phần chạy tách riêng.", "Cơ sở dữ liệu không mở ra internet.", "Bạn xem mọi thay đổi trước khi lên thật.", "Có thử khôi phục, không chỉ sao lưu.", "Báo khi web ngừng, đầy ổ đĩa, sắp hết chứng chỉ."],
+    sec_h="Bảo mật theo từng lớp",
+    sec=[("Vòng ngoài", "Cloudflare chặn tấn công và việc dò mật khẩu. Máy chủ chỉ nhận truy cập web đi qua Cloudflare."),
+         ("Máy chủ", "Không đăng nhập bằng mật khẩu. Chỉ quản trị qua VPN, bản vá bảo mật tự cài."),
+         ("Website", "Quản trị viên đăng nhập hai lớp. Mật khẩu và khóa không nằm trong code."),
+         ("Dữ liệu", "Tài khoản database của website chỉ có đúng quyền cần dùng. Có một bản backup mà từ máy chủ không xóa được."),
+         ("Khi có sự cố", "Cảnh báo khi có đăng nhập lạ hoặc file bị thay đổi. Sau đó cô lập, khôi phục, đổi khóa và báo cáo cho bạn.")],
     work_h="Vài thứ tôi đã làm", work_intro="Sáu website đang chạy, để bạn hình dung phong cách của tôi và những doanh nghiệp tôi từng làm cùng. Các website WordPress do tôi làm trọn: thiết kế, dựng trang, hosting và bảo trì.",
     work=["Studio diễn họa kiến trúc. Next.js, trang quản trị, hosting, backup.", "Nhà hàng Việt ở New Zealand. WordPress.", "Thiết kế nội thất tại Việt Nam. WordPress.",
           "Kế toán cho doanh nghiệp nhỏ ở Úc. WordPress.", "Nhà thầu môi trường và điện mặt trời tại Đà Nẵng. WordPress.", "Sản xuất phim cho khách sạn, resort tại Việt Nam. WordPress."],
@@ -225,7 +237,8 @@ def page(t):
 </ol></div></div></section>
 <section id="model"><div class="wrap"><h2>{e(t['model_h'])}</h2><p class="intro lead2">{e(t['model_intro'])}</p>
 <figure class="full">{wide(t['d'])}{narrow(t['d'])}</figure>
-<ol class="legend full">{''.join(f'<li>{e(x)}</li>' for x in t['model'])}</ol></div></section>
+<ol class="legend full">{''.join(f'<li>{e(x)}</li>' for x in t['model'])}</ol>
+<h3 class="sec">{e(t['sec_h'])}</h3><dl class="tools sec">{''.join(f'<div><dt>{e(h)}</dt><dd>{e(x)}</dd></div>' for h, x in t['sec'])}</dl></div></section>
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
 <dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd>{PHONE}</dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
