@@ -8,4 +8,4 @@ All text is in `src/build.py`. Edit it there, then run:
 python3 src/build.py
 ```
 
-`src/portrait.txt` is the portrait in text characters. Screenshots of client sites are in `img/`.
+Screenshots of client sites are in `img/`.

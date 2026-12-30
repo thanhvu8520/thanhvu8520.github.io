@@ -4,7 +4,6 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PORTRAIT = escape((ROOT / "src/portrait.txt").read_text().rstrip("\n"))
 MAIL, TEL, TEL_SHOWN = "thanhvu8520@gmail.com", "+84359810198", "+84 35 981 0198"
 
 SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigon ’60s", "https://saigon60s.co.nz/"),
@@ -15,7 +14,6 @@ EN = dict(
     lang="en", base="", title="Vu Le Thanh, system administrator and developer",
     desc="System administrator and freelance developer in Da Nang, Vietnam. Servers, code, maintenance and security, handled by one person.",
     skip="Skip to content", nav=[("about", "about"), ("skills", "skills"), ("how", "how I work"), ("work", "work"), ("contact", "contact")],
-    portrait="Portrait of Vu Le Thanh drawn in text characters",
     lead="System administrator who also writes the code. I set up the server, build what runs on it, and stay to look after both.",
     sub="Four years in IT. Based in Da Nang, Vietnam, working with clients in Vietnam and abroad.",
     cta="Email me", about_h="About me",
@@ -52,7 +50,6 @@ VI = dict(
     lang="vi", base="../", title="Vu Le Thanh, quản trị hệ thống và lập trình",
     desc="Quản trị hệ thống và lập trình viên tự do tại Đà Nẵng. Máy chủ, code, bảo trì và bảo mật, một người lo trọn.",
     skip="Tới nội dung chính", nav=[("about", "giới thiệu"), ("skills", "kỹ năng"), ("how", "cách làm"), ("work", "sản phẩm"), ("contact", "liên hệ")],
-    portrait="Chân dung Vu Le Thanh vẽ bằng ký tự",
     lead="Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.",
     sub="Bốn năm làm IT. Sống ở Đà Nẵng, làm việc với khách hàng trong và ngoài nước.",
     cta="Gửi email", about_h="Về tôi",
@@ -168,7 +165,6 @@ def page(t):
 <p class="lead">{e(t['lead'])}</p>
 <p class="sub">{e(t['sub'])}</p>
 <p class="act"><a class="btn" href="mailto:{MAIL}">{e(t['cta'])}</a><a href="tel:{TEL}">{TEL_SHOWN}</a></p></div>
-<div class="portrait" role="img" aria-label="{e(t['portrait'])}">{PORTRAIT}</div>
 </div>
 </header>
 <main>
