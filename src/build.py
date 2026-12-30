@@ -13,21 +13,36 @@ SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigo
 EN = dict(
     lang="en", base="", title="Vu Le Thanh, system administrator and developer",
     desc="System administrator and freelance developer in Da Nang, Vietnam. Servers, code, maintenance and security, handled by one person.",
-    skip="Skip to content", nav=[("about", "about"), ("skills", "skills"), ("how", "how I work"), ("work", "work"), ("contact", "contact")],
+    skip="Skip to content", menu="menu", nav=[("about", "about"), ("experience", "experience"), ("skills", "skills"), ("uiux", "UI/UX"), ("model", "sample setup"), ("work", "work"), ("contact", "contact")],
     lead="System administrator who also writes the code. I set up the server, build what runs on it, and stay to look after both.",
     sub="Four years in IT. Based in Da Nang, Vietnam, working with clients in Vietnam and abroad.",
     cta="Email me", about_h="About me",
     about=["I work as a system administrator. My days are routers, Wi-Fi, laptops, accounts, and the dashboards that tell me when one of them needs attention. I’m now growing into DevOps, starting with AWS.",
            "I also take on freelance work: websites, web apps and desktop apps. Doing both changes how I build. I know what the server can take because I set it up, and I know what the app needs because I wrote it. When something breaks, you don’t have to work out whether to call the developer or the hosting person.",
            "I build with AI coding tools and I’m open about that. They make me faster. They don’t decide what goes live: tests, a staging copy and my own check in the browser do."],
+    exp_h="Experience",
+    exp_intro="Four years in IT. Today I do two jobs side by side.",
+    exp=[("System administrator", "Software company, full-time",
+          ["Run the office network, Wi-Fi, VPN, staff accounts and laptops.",
+           "Watch the network and servers in Grafana, with alerts to Telegram.",
+           "Wrote the device inventory in the company’s internal system: staff confirm what they hold, and IT sees who hasn’t answered and reminds them."]),
+         ("Freelance developer", "Clients in Vietnam, Australia and New Zealand",
+          ["WordPress sites for a restaurant, an accounting firm, an interior designer, a contractor and a film producer.",
+           "Moved LHBdesign from WordPress to Next.js, with its hosting and backups.",
+           "A desktop app for Windows, with automatic tests and builds."])],
+    ux_h="UI/UX", ux_intro="I design for the person who has to use the screen every day, often someone who isn’t technical.",
+    ux=[("Drafts before code", "I draw the screens first and compare several directions. For one desktop app I made six before building any of them."),
+        ("Forms that explain themselves", "On a company’s internal system I added help notes and marked the required fields on leave, overtime, equipment and repair requests."),
+        ("One interface, every situation", "Phone and desktop, light and dark, Vietnamese and English. Loading, empty and error screens are designed too."),
+        ("Readable and reachable", "I check text contrast, button size and keyboard use in a real browser, not by eye.")],
     skills_h="What I look after",
     skills=[("Servers and hosting", "Ubuntu VPS, Docker, reverse proxies, cPanel, Cloudflare, DNS, HTTPS.", "Wrote a setup script that takes a fresh Ubuntu VPS to firewall, automatic security updates and Docker in one command."),
             ("Code", "Node.js, TypeScript, Python, Bash and SQL. Next.js and React for the web, WordPress, Electron for Windows apps, MariaDB and Supabase for data.", "Rebuilt an architecture studio’s WordPress site in Next.js, with an admin panel its staff use to publish projects."),
-            ("AWS and DevOps, junior level", "GitHub Actions for tests and builds. Learning EC2, S3, IAM, Lambda, Terraform and Ansible.", "Updated a Python Lambda that turns monitoring data into a report and saves it to S3. A colleague wrote the Terraform and Ansible around it, and I’m learning from that code."),
             ("Security", "Firewalls, two-factor sign-in, access rights, SPF, DKIM and DMARC for email. Testing Wazuh.", "Found a mail-signing key in DNS that no longer matched the server, a fault that can send a company’s email to spam."),
             ("Monitoring", "Grafana, Prometheus, Loki, alerts to Telegram.", "Slowed a 42-panel network dashboard from a refresh every 5 seconds to every minute, because the monitoring itself had become the load."),
             ("Office network", "MikroTik routers, VLANs, WireGuard VPN, UniFi Wi-Fi.", "Tracked a fault where only Windows laptops lost internet on one network, ruling out the line and the router first."),
-            ("People and devices", "Google Workspace, Mac device management, new accounts and access.", "Walked colleagues who aren’t technical through enrolling their own laptop, one screen at a time.")],
+            ("People and devices", "Google Workspace, Mac device management, new accounts and access.", "Walked colleagues who aren’t technical through enrolling their own laptop, one screen at a time."),
+            ("AWS and DevOps, junior level", "GitHub Actions for tests and builds. Learning EC2, S3, IAM, Lambda, Terraform and Ansible.", "Updated a Python Lambda that turns monitoring data into a report and saves it to S3. A colleague wrote the Terraform and Ansible around it, and I’m learning from that code.")],
     how_h="How I work",
     how=[("Every risky step has a way back", "When I moved LHBdesign off WordPress, the script to undo the move was ready before the move. If a new release fails its health check, the old one comes back by itself."),
          ("You see it before the public does", "Changes go to a staging address first. They go live once you have looked at them and said yes."),
@@ -38,9 +53,19 @@ EN = dict(
           ("Set up", "A clean VPS with key-only sign-in, only the ports it needs, Docker, HTTPS and automatic security updates."),
           ("Protect", "Daily backups off the server, one test restore, and alerts for downtime, disk space and expiring certificates."),
           ("Every month", "Updates, a backup check, and a short written report of what changed.")],
-    dia_cap="A sample setup for one business website. It is an example, not a client’s system.",
-    d=dict(v="visitors", cf="Cloudflare", cf2="DNS, filtering", vps="your VPS", fw="firewall", px="HTTPS proxy", app="website", db="database", bk="backups", bk2="another place", enc="daily, encrypted", al="alerts", al2="to me and to you"),
-    work_h="Some things I’ve built", work_intro="Six live websites, for a sense of my style and the kind of businesses I’ve worked with.",
+    model_h="A sample setup for a business website",
+    model_intro="This is what I would propose for a company that depends on its website. It is an example, not a client’s system.",
+    d=dict(alt="Visitors pass through Cloudflare to the live server, which holds the HTTPS proxy, the website and the database. New code is tested, goes to a staging copy, and reaches the live server after the client approves. The live server sends backups to another provider and is monitored.",
+           v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["DNS, caching,", "blocks bad traffic"]), live="Live server", live2="key-only sign-in, web ports only",
+           px=("HTTPS proxy", ["certificates"]), app=("Website", ["in Docker"]), db=("Database", ["not public"]), bk=("Backups", ["daily, encrypted,", "another provider"]),
+           git=("New code", ["on GitHub"]), ci=("Tests, build", ["run by themselves"]), st=("Staging copy", ["same setup, private address"]), ok="you approve", short=["alerts to me", "and to you"], mon=("Monitoring", ["downtime, disk, certificate:", "alerts to me and to you"])),
+    model=[("Bad traffic meets a filter first", "Cloudflare filters traffic and serves images from a location near the visitor."),
+           ("One clean server", "Each part runs separately, so updating the website doesn’t touch the database."),
+           ("Customer data stays inside", "The database can’t be reached from the internet, only from the website."),
+           ("No surprises on the live site", "Every change is tested and shown to you first. If a release fails its check, the old one comes back."),
+           ("The data outlives the server", "Backups sit with another provider, and I test restoring them."),
+           ("Problems are noticed early", "Alerts cover downtime, a full disk and a certificate about to expire.")],
+    work_h="Some things I’ve built", work_intro="Six live websites, for a sense of my style and the kind of businesses I’ve worked with. On the WordPress sites I did all of it: design, build, hosting and maintenance.",
     work=["Architecture visualisation studio. Next.js, admin panel, hosting, backups.", "Vietnamese restaurant in New Zealand. WordPress.", "Interior design in Vietnam. WordPress.",
           "Accountants for small businesses in Australia. WordPress.", "Environmental and solar contractor in Da Nang. WordPress.", "Film production for hotels and resorts in Vietnam. WordPress."],
     end_h="Contact", end="Tell me what you’re running now and what worries you about it. I’ll tell you what I would do first.",
@@ -49,21 +74,36 @@ EN = dict(
 VI = dict(
     lang="vi", base="../", title="Vu Le Thanh, quản trị hệ thống và lập trình",
     desc="Quản trị hệ thống và lập trình viên tự do tại Đà Nẵng. Máy chủ, code, bảo trì và bảo mật, một người lo trọn.",
-    skip="Tới nội dung chính", nav=[("about", "giới thiệu"), ("skills", "kỹ năng"), ("how", "cách làm"), ("work", "sản phẩm"), ("contact", "liên hệ")],
+    skip="Tới nội dung chính", menu="menu", nav=[("about", "giới thiệu"), ("experience", "kinh nghiệm"), ("skills", "kỹ năng"), ("uiux", "UI/UX"), ("model", "mô hình mẫu"), ("work", "sản phẩm"), ("contact", "liên hệ")],
     lead="Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.",
     sub="Bốn năm làm IT. Sống ở Đà Nẵng, làm việc với khách hàng trong và ngoài nước.",
     cta="Gửi email", about_h="Về tôi",
     about=["Tôi là quản trị hệ thống. Công việc hằng ngày là router, Wi-Fi, laptop, tài khoản, và những bảng theo dõi cho biết khi nào một trong số đó cần xử lý. Hiện tôi đang phát triển thêm theo hướng DevOps, bắt đầu từ AWS.",
            "Tôi cũng nhận dự án riêng: website, ứng dụng web và ứng dụng desktop. Làm cả hai khiến cách tôi xây sản phẩm khác đi. Tôi biết máy chủ chịu được đến đâu vì tự tay dựng nó, và biết ứng dụng cần gì vì chính tôi viết ra. Khi có sự cố, bạn không phải đoán nên gọi lập trình viên hay bên hosting.",
            "Tôi làm việc cùng công cụ AI và nói thẳng điều đó. AI giúp tôi nhanh hơn, nhưng không quyết định thứ gì được lên thật. Việc đó dựa vào kiểm thử, bản chạy thử và chính tôi mở trình duyệt ra xem."],
+    exp_h="Kinh nghiệm",
+    exp_intro="Bốn năm làm IT. Hiện tôi làm song song hai vai trò.",
+    exp=[("Quản trị hệ thống", "Công ty phần mềm, toàn thời gian",
+          ["Vận hành mạng văn phòng, Wi-Fi, VPN, tài khoản và máy của nhân viên.",
+           "Theo dõi mạng và máy chủ bằng Grafana, cảnh báo về Telegram.",
+           "Viết phần kiểm kê thiết bị cho hệ thống nội bộ: nhân viên tự xác nhận máy mình đang giữ, IT thấy ai chưa trả lời và gửi nhắc."]),
+         ("Lập trình viên tự do", "Khách hàng ở Việt Nam, Úc và New Zealand",
+          ["Website WordPress cho nhà hàng, công ty kế toán, đơn vị nội thất, nhà thầu và đơn vị làm phim.",
+           "Chuyển LHBdesign từ WordPress sang Next.js, lo cả hosting và backup.",
+           "Ứng dụng desktop cho Windows, có kiểm thử và build tự động."])],
+    ux_h="UI/UX", ux_intro="Tôi thiết kế cho người phải dùng màn hình đó mỗi ngày, thường là người không rành kỹ thuật.",
+    ux=[("Vẽ trước, code sau", "Tôi dựng màn hình mẫu và so sánh vài hướng trước. Với một ứng dụng desktop, tôi làm sáu hướng rồi mới bắt đầu xây."),
+        ("Biểu mẫu tự giải thích", "Trên hệ thống nội bộ của một công ty, tôi thêm chú thích và đánh dấu ô bắt buộc cho đơn nghỉ phép, tăng ca, xin thiết bị và sửa chữa."),
+        ("Một giao diện, đủ tình huống", "Điện thoại và máy tính, nền sáng và tối, tiếng Việt và tiếng Anh. Màn hình đang tải, trống và báo lỗi cũng được thiết kế."),
+        ("Dễ đọc, dễ bấm", "Tôi kiểm tra độ tương phản, cỡ nút và thao tác bàn phím trên trình duyệt thật, không ước lượng bằng mắt.")],
     skills_h="Những gì tôi phụ trách",
     skills=[("Máy chủ và hosting", "VPS Ubuntu, Docker, reverse proxy, cPanel, Cloudflare, DNS, HTTPS.", "Viết script đưa một VPS Ubuntu mới tinh đến lúc có tường lửa, tự cập nhật bảo mật và Docker chỉ bằng một lệnh."),
             ("Code", "Node.js, TypeScript, Python, Bash và SQL. Next.js và React cho web, WordPress, Electron cho ứng dụng Windows, MariaDB và Supabase cho dữ liệu.", "Viết lại website WordPress của một studio kiến trúc bằng Next.js, kèm trang quản trị để nhân viên tự đăng dự án."),
-            ("AWS và DevOps, mức fresher", "GitHub Actions để chạy kiểm thử và build. Đang học EC2, S3, IAM, Lambda, Terraform và Ansible.", "Cập nhật một hàm Lambda viết bằng Python, chuyển dữ liệu giám sát thành báo cáo rồi lưu vào S3. Phần Terraform và Ansible do đồng nghiệp viết, và tôi đang học từ chính code đó."),
             ("Bảo mật", "Tường lửa, đăng nhập hai lớp, phân quyền, SPF, DKIM và DMARC cho email. Đang thử nghiệm Wazuh.", "Tìm ra khóa ký email trên DNS không còn khớp với máy chủ, lỗi có thể khiến email công ty rơi vào thư rác."),
             ("Giám sát", "Grafana, Prometheus, Loki, cảnh báo qua Telegram.", "Giảm nhịp tải của bảng theo dõi mạng 42 ô từ 5 giây xuống 1 phút một lần, vì chính việc giám sát đã trở thành gánh nặng."),
             ("Mạng văn phòng", "Router MikroTik, VLAN, VPN WireGuard, Wi-Fi UniFi.", "Truy lỗi chỉ laptop Windows mất internet trên một mạng, bắt đầu bằng việc loại trừ đường truyền và router."),
-            ("Con người và thiết bị", "Google Workspace, quản lý máy Mac, cấp tài khoản và quyền truy cập.", "Hướng dẫn đồng nghiệp không rành kỹ thuật tự cài máy, từng màn hình một.")],
+            ("Con người và thiết bị", "Google Workspace, quản lý máy Mac, cấp tài khoản và quyền truy cập.", "Hướng dẫn đồng nghiệp không rành kỹ thuật tự cài máy, từng màn hình một."),
+            ("AWS và DevOps, mức fresher", "GitHub Actions để chạy kiểm thử và build. Đang học EC2, S3, IAM, Lambda, Terraform và Ansible.", "Cập nhật một hàm Lambda viết bằng Python, chuyển dữ liệu giám sát thành báo cáo rồi lưu vào S3. Phần Terraform và Ansible do đồng nghiệp viết, và tôi đang học từ chính code đó.")],
     how_h="Cách tôi làm việc",
     how=[("Bước rủi ro nào cũng có đường lui", "Khi chuyển LHBdesign khỏi WordPress, script để quay lại đã sẵn sàng trước khi chuyển. Nếu bản mới không qua được bước kiểm tra, bản cũ tự động trở lại."),
          ("Bạn xem trước, khách xem sau", "Mọi thay đổi lên địa chỉ chạy thử trước. Bạn xem và đồng ý thì mới lên thật."),
@@ -74,60 +114,67 @@ VI = dict(
           ("Dựng", "Một VPS sạch, chỉ đăng nhập bằng khóa, chỉ mở cổng cần dùng, có Docker, HTTPS và tự cập nhật bảo mật."),
           ("Bảo vệ", "Backup hằng ngày ra ngoài máy chủ, một lần khôi phục thử, và cảnh báo khi web ngừng chạy, ổ đĩa đầy hoặc chứng chỉ sắp hết hạn."),
           ("Hằng tháng", "Cập nhật, kiểm tra backup, và một báo cáo ngắn về những gì đã thay đổi.")],
-    dia_cap="Mô hình mẫu cho website của một doanh nghiệp. Đây là ví dụ, không phải hệ thống của khách hàng nào.",
-    d=dict(v="khách truy cập", cf="Cloudflare", cf2="DNS, lọc", vps="VPS của bạn", fw="tường lửa", px="proxy HTTPS", app="website", db="dữ liệu", bk="backup", bk2="ở nơi khác", enc="hằng ngày, mã hóa", al="cảnh báo", al2="tới tôi và bạn"),
-    work_h="Vài thứ tôi đã làm", work_intro="Sáu website đang chạy, để bạn hình dung phong cách của tôi và những doanh nghiệp tôi từng làm cùng.",
+    model_h="Mô hình mẫu cho website doanh nghiệp",
+    model_intro="Cách tôi sẽ đề xuất cho một công ty sống nhờ website. Đây là ví dụ, không phải hệ thống của khách hàng nào.",
+    d=dict(alt="Khách truy cập đi qua Cloudflare tới máy chủ chính, nơi có proxy HTTPS, website và cơ sở dữ liệu. Code mới được kiểm thử, lên bản chạy thử, và chỉ lên máy chủ chính khi khách hàng duyệt. Máy chủ chính gửi backup sang nhà cung cấp khác và được giám sát.",
+           v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["DNS, bộ nhớ đệm,", "chặn truy cập xấu"]), live="Máy chủ chính", live2="đăng nhập bằng khóa, chỉ mở cổng web",
+           px=("Proxy HTTPS", ["chứng chỉ"]), app=("Website", ["trong Docker"]), db=("Dữ liệu", ["chỉ nội bộ"]), bk=("Backup", ["hằng ngày, mã hóa,", "nhà cung cấp khác"]),
+           git=("Code mới", ["trên GitHub"]), ci=("Kiểm thử, build", ["chạy tự động"]), st=("Bản chạy thử", ["cấu hình giống hệt, địa chỉ riêng"]), ok="bạn duyệt", short=["báo cho tôi", "và bạn"], mon=("Giám sát", ["web, ổ đĩa, chứng chỉ:", "báo cho tôi và bạn"])),
+    model=[("Truy cập xấu dừng ở vòng ngoài", "Cloudflare lọc truy cập và gửi hình ảnh từ nơi gần khách nhất."),
+           ("Một máy chủ gọn gàng", "Mỗi phần chạy riêng, nên cập nhật website không đụng tới dữ liệu."),
+           ("Dữ liệu khách hàng nằm bên trong", "Cơ sở dữ liệu không mở ra internet, chỉ website kết nối được."),
+           ("Web thật không có bất ngờ", "Mọi thay đổi được kiểm thử và bạn xem trước. Bản mới không qua được bước kiểm tra thì bản cũ tự trở lại."),
+           ("Hỏng máy chủ, vẫn còn dữ liệu", "Backup nằm ở nhà cung cấp khác, và tôi có thử khôi phục."),
+           ("Có chuyện là biết sớm", "Cảnh báo khi web ngừng chạy, ổ đĩa đầy hoặc chứng chỉ sắp hết hạn.")],
+    work_h="Vài thứ tôi đã làm", work_intro="Sáu website đang chạy, để bạn hình dung phong cách của tôi và những doanh nghiệp tôi từng làm cùng. Các website WordPress do tôi làm trọn: thiết kế, dựng trang, hosting và bảo trì.",
     work=["Studio diễn họa kiến trúc. Next.js, trang quản trị, hosting, backup.", "Nhà hàng Việt ở New Zealand. WordPress.", "Thiết kế nội thất tại Việt Nam. WordPress.",
           "Kế toán cho doanh nghiệp nhỏ ở Úc. WordPress.", "Nhà thầu môi trường và điện mặt trời tại Đà Nẵng. WordPress.", "Sản xuất phim cho khách sạn, resort tại Việt Nam. WordPress."],
     end_h="Liên hệ", end="Hãy kể tôi nghe bạn đang chạy những gì và lo nhất điều gì. Tôi sẽ nói việc mình sẽ làm đầu tiên.",
     dl=("Email", "Điện thoại", "GitHub"))
 
 
-def dia_text(d):
-    """Boxes are padded from the text, so both languages line up."""
-    W1, W2 = 18, 53
-    c = lambda s, w, t=None: " " * ((w - len(s)) // 2) + (f"<{t}>{s}</{t}>" if t else s) + " " * (w - len(s) - (w - len(s)) // 2)
-    bar = lambda w: "─" * w
-    L = []
-    L.append(c(d["v"], W1 + 2))
-    L.append(c("│", W1 + 2))
-    L.append(c("▼", W1 + 2) + "     ┌─ <b>" + d["vps"] + "</b> " + bar(W2 - len(d["vps"]) - 3) + "┐")
-    f, p, w = 13, 13, 11                              # inner widths: firewall, proxy, website / database
-    pad = W2 - (2 + f + 2 + 3 + p + 2 + 3 + w + 2)    # what is left on the right
-    r = " " * pad
-    L.append("┌" + bar(W1) + "┐     │  ┌" + bar(f) + "┐   ┌" + bar(p) + "┐   ┌" + bar(w) + "┐" + r + "│")
-    L.append("│" + c(d["cf"], W1, "b") + "├────▶│  │" + c(d["fw"], f, "b") + "├──▶│" + c(d["px"], p, "b") + "├──▶│" + c(d["app"], w, "b") + "│" + r + "│")
-    L.append("│" + c(d["cf2"], W1) + "│     │  └" + bar(f) + "┘   └" + bar(p) + "┘   └" + bar(w // 2) + "┬" + bar(w - w // 2 - 1) + "┘" + r + "│")
-    L.append("└" + bar(W1) + "┘     │" + " " * (2 + f + 2 + 3 + p + 2 + 3) + "┌" + bar(w // 2) + "▼" + bar(w - w // 2 - 1) + "┐" + r + "│")
-    mid = 2 + f + 2 + 3 + p + 2 + 3
-    L.append(" " * (W1 + 7) + "│" + " " * mid + "│" + c(d["db"], w, "b") + "│" + r + "│")
-    L.append(" " * (W1 + 7) + "│" + " " * mid + "└" + bar(w // 2) + "┬" + bar(w - w // 2 - 1) + "┘" + r + "│")
-    x1, x2 = 10, mid + 1 + w // 2                      # columns where alerts and backups leave the VPS box
-    L.append(" " * (W1 + 7) + "└" + bar(x1) + "┬" + bar(x2 - x1 - 1) + "┼" + bar(W2 - x2 - 1) + "┘")
-    off = W1 + 8
-    def two(s1, s2, t1=None, t2=None):
-        a0, b0 = off + x1 - len(s1) // 2, off + x2 - len(s2) // 2
-        g = lambda s, t: f"<{t}>{s}</{t}>" if t else s
-        return " " * a0 + g(s1, t1) + " " * (b0 - a0 - len(s1)) + g(s2, t2)
-    L.append(two("│", d["enc"], None, "i"))
-    L.append(two("▼", "▼"))
-    L.append(two(d["al"], d["bk"], "b", "b"))
-    L.append(two(d["al2"], d["bk2"]))
-    return "\n".join(s.rstrip() for s in L)
+def box(x, y, w, h, part, n=None, cls="b"):
+    """One box: a title, its small lines, and the number that the list below explains."""
+    name, lines = part
+    ty = y + h / 2 - (len(lines) * 19) / 2 + 5
+    out = f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}"/><text class="t" x="{x + w / 2}" y="{ty}">{escape(name)}</text>'
+    out += "".join(f'<text class="s" x="{x + w / 2}" y="{ty + 20 + i * 18}">{escape(l)}</text>' for i, l in enumerate(lines))
+    return out + (dot(x + w, y, n) if n else "")
 
 
-def dia_narrow(d):
+def dot(x, y, n):
+    return f'<circle class="n" cx="{x}" cy="{y}" r="13"/><text class="nt" x="{x}" y="{y + 5}">{n}</text>'
+
+
+def way(d, cls="w"):
+    return f'<path class="{cls}" d="{d}" marker-end="url(#{"ga" if "g" in cls else "a"})"/>'
+
+
+MARKS = '<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9dada4"/></marker><marker id="ga" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8fd0a8"/></marker></defs>'
+
+
+def wide(d):
+    e = escape
+    o = [f'<svg class="dia wide" viewBox="0 0 1100 470" role="img" aria-label="{e(d["alt"])}">', MARKS]
+    o.append(f'<rect class="f" x="410" y="16" width="440" height="220"/><text class="t l" x="430" y="46">{e(d["live"])}</text><text class="s l" x="430" y="67">{e(d["live2"])}</text>' + dot(850, 16, 2))
+    o += [box(1, 100, 160, 92, d["v"]), box(202, 100, 164, 92, d["cf"], 1), box(430, 100, 116, 92, d["px"]), box(572, 100, 116, 92, d["app"]), box(714, 100, 116, 92, d["db"], 3), box(906, 100, 180, 92, d["bk"], 5)]
+    o += [box(1, 350, 160, 92, d["git"]), box(202, 350, 164, 92, d["ci"]), box(410, 350, 310, 92, d["st"], 4, "b dash"), box(876, 350, 210, 92, d["mon"], 6)]
+    o += [way("M161 146H200"), way("M366 146H428"), way("M546 146H570"), way("M688 146H712"), way("M850 146H904"), way("M161 396H200"), way("M366 396H408"),
+          way("M565 350V238", "w g"), f'<text class="t l go" x="581" y="299">{e(d["ok"])}</text>', way("M790 236V396H874")]
+    return "".join(o) + "</svg>"
+
+
+def narrow(d):
     """The same setup, stacked for phones."""
-    w = 26
-    c = lambda s, t=None: " " * ((w - len(s)) // 2) + (f"<{t}>{s}</{t}>" if t else s) + " " * (w - len(s) - (w - len(s)) // 2)
-    row = lambda s, t=None: "│" + c(s, t) + "│"
-    m = w // 2
-    L = [" " + c(d["v"]), " " + c("▼"), "┌" + "─" * w + "┐", row(d["cf"], "b"), row(d["cf2"]), "└" + "─" * (m - 1) + "┬" + "─" * (w - m) + "┘", " " + c("▼"),
-         "┌─ <b>" + d["vps"] + "</b> " + "─" * (w - len(d["vps"]) - 3) + "┐"]
-    for i, k in enumerate(("fw", "px", "app", "db")):
-        L += ([row("▼")] if i else []) + [row(d[k], "b")]
-    L += ["└" + "─" * (m - 1) + "┬" + "─" * (w - m) + "┘", " " + c(d["enc"], "i"), " " + c("▼"), " " + c(d["bk"], "b"), " " + c(d["bk2"]), "", " " + c(d["al"], "b"), " " + c(d["al2"])]
-    return "\n".join(x.rstrip() for x in L)
+    e = escape
+    o = [f'<svg class="dia narrow" viewBox="0 0 340 1010" role="img" aria-label="{e(d["alt"])}">', MARKS.replace('id="a"', 'id="a2"').replace('id="ga"', 'id="ga2"')]
+    o += [box(60, 1, 220, 66, d["v"]), way("M170 67V101"), box(60, 103, 220, 84, d["cf"], 1), way("M170 187V233")]
+    o.append(f'<rect class="f" x="1" y="235" width="324" height="358"/><text class="t l" x="18" y="264">{e(d["live"])}</text><text class="s l" x="18" y="285">{e(d["live2"])}</text>' + dot(325, 235, 2))
+    o += [box(60, 306, 206, 66, d["px"]), way("M163 372V398"), box(60, 400, 206, 66, d["app"]), way("M163 466V492"), box(60, 494, 206, 66, d["db"], 3)]
+    o += [way("M80 593V637"), box(1, 639, 156, 92, d["bk"], 5), way("M250 593V637"), box(177, 639, 148, 92, (d["mon"][0], d["short"]), 6)]
+    o += [box(1, 790, 156, 72, d["git"]), way("M157 826H175"), box(177, 790, 148, 72, d["ci"]), way("M250 862V906"), box(30, 908, 295, 72, d["st"], 4, "b dash")]
+    o.append(f'<text class="t l go" x="30" y="1003">→ {e(d["ok"])} → {e(d["live"])}</text>')
+    return "".join(o).replace("url(#a)", "url(#a2)").replace("url(#ga)", "url(#ga2)") + "</svg>"
 
 
 def page(t):
@@ -135,6 +182,7 @@ def page(t):
     b = t["base"]
     url = "https://thanhvu8520.github.io/" + ("vi/" if t["lang"] == "vi" else "")
     en_href, vi_href = ("../", "./") if t["lang"] == "vi" else ("./", "vi/")
+    links = "".join(f'<li><a href="#{i}">{escape(n)}</a></li>' for i, n in t["nav"])
     cur = lambda l: ' aria-current="page"' if l == t["lang"] else ""
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -158,7 +206,7 @@ def page(t):
 <body>
 <a class="skip" href="#about">{e(t['skip'])}</a>
 <header class="wrap">
-<nav><ul>{''.join(f'<li><a href="#{i}">{e(n)}</a></li>' for i, n in t['nav'])}</ul>
+<nav><details class="menu"><summary>{e(t['menu'])}</summary><ul>{links}</ul></details><ul class="bar">{links}</ul>
 <div class="langs"><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
 <div class="hero">
 <div><h1>Vu Le Thanh</h1>
@@ -169,21 +217,31 @@ def page(t):
 </header>
 <main>
 <section id="about"><div class="wrap"><h2>{e(t['about_h'])}</h2><div class="about">{''.join(f'<p>{e(p)}</p>' for p in t['about'])}</div></div></section>
+<section id="experience"><div class="wrap"><h2>{e(t['exp_h'])}</h2><div><p class="intro lead2">{e(t['exp_intro'])}</p><div class="layers">
+{''.join(f'<div class="layer"><div><h3>{e(n)}</h3><p class="muted">{e(o)}</p></div><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>' for n, o, xs in t['exp'])}
+</div></div></div></section>
 <section id="skills"><div class="wrap"><h2>{e(t['skills_h'])}</h2><div><div class="layers">
 {''.join(f'<div class="layer"><div><h3>{e(h)}</h3><p class="muted">{e(s)}</p></div><p>{e(x)}</p></div>' for h, s, x in t['skills'])}
+</div></div></div></section>
+<section id="uiux"><div class="wrap"><h2>{e(t['ux_h'])}</h2><div><p class="intro lead2">{e(t['ux_intro'])}</p><div class="rules">
+{''.join(f'<div><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in t['ux'])}
 </div></div></div></section>
 <section id="how"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="rules">
 {''.join(f'<div><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in t['how'])}
 </div></div></section>
 <section id="plan"><div class="wrap"><h2>{e(t['plan_h'])}</h2><div><ol class="plan">
 {''.join(f'<li><b>{e(h)}</b><span>{e(x)}</span></li>' for h, x in t['plan'])}
-</ol><figure><figcaption>{e(t['dia_cap'])}</figcaption><pre class="dia wide" tabindex="0">{dia_text(t['d'])}</pre><pre class="dia narrow">{dia_narrow(t['d'])}</pre></figure></div></div></section>
+</ol></div></div></section>
+<section id="model"><div class="wrap"><h2>{e(t['model_h'])}</h2><p class="intro lead2">{e(t['model_intro'])}</p>
+<figure class="full">{wide(t['d'])}{narrow(t['d'])}</figure>
+<ol class="legend full">{''.join(f'<li><h3>{e(h)}</h3><p>{e(x)}</p></li>' for h, x in t['model'])}</ol></div></section>
 <section id="work"><div class="wrap"><h2>{e(t['work_h'])}</h2><div><p class="intro muted">{e(t['work_intro'])}</p><div class="work">
 {''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{b}img/{k}.jpg" alt="" width="720" height="450" loading="lazy"><h3>{e(n)}</h3><p>{e(x)}</p></a>' for (k, n, u), x in zip(SITES, t['work']))}
 </div></div></div></section>
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
 <dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd><a href="tel:{TEL}">{TEL_SHOWN}</a></dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
+<script>document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
 </body>
 </html>
 """
