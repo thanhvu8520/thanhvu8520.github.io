@@ -15,41 +15,29 @@ SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigo
 EN = dict(
     lang="en", base="", title="Vu Le Thanh, system administrator and developer",
     desc="System administrator and freelance developer in Da Nang, Vietnam. Servers, code, maintenance and security, handled by one person.",
-    skip="Skip to content", menu="menu", theme=("Switch to ", "light", "dark"), nav=[("about", "about"), ("experience", "experience"), ("skills", "skills"), ("model", "sample setup"), ("work", "work"), ("contact", "contact")],
+    skip="Skip to content", menu="menu", theme=("Switch to ", "light", "dark"), nav=[("about", "about"), ("skills", "skills"), ("experience", "experience"), ("work", "work"), ("plan", "how we start"), ("contact", "contact")],
     lead="System administrator who also writes the code. I set up the server, build what runs on it, and stay to look after both.",
     sub="Four years in IT. Based in Da Nang, Vietnam, working with clients in Vietnam and abroad.",
     cta="Email me", about_h="About me",
-    about=["I work as a system administrator. My days are routers, Wi-Fi, laptops, accounts, and the dashboards that tell me when one of them needs attention. I’m now growing into DevOps, starting with AWS.",
-           "I also take on freelance work: websites, web apps and desktop apps. Doing both changes how I build. I know what the server can take because I set it up, and I know what the app needs because I wrote it. When something breaks, you don’t have to work out whether to call the developer or the hosting person.",
-           "I build with AI coding tools and I’m open about that. They make me faster. They don’t decide what goes live: tests, a staging copy and my own check in the browser do."],
+    about=["I look after an office’s network, accounts and servers full-time, and build websites and apps for clients. When something breaks, you don’t have to work out whether to call the developer or the hosting person.",
+           "I use AI coding tools and I’m open about that. They make me faster. Tests, a staging copy and my own check in the browser decide what goes live."],
     exp_h="Experience",
     exp_intro="Four years in IT. Today I do two jobs side by side.",
     exp=[("System administrator", "Software company, full-time",
-          [("Network and internet lines", "Run an office network with a pair of routers that cover for each other, several internet lines, a separate VLAN for each group, and VPN for remote staff."),
-           ("Security policy", "Bring browser security settings based on the CIS benchmark to staff laptops: research, a small test group, then the wider rollout."),
-           ("Accounts and access", "Give new staff the access their role needs, take it back when they leave or change project, and manage Macs remotely."),
-           ("Monitoring and incidents", "Watch the network and servers in Grafana, with alerts to Telegram. When something breaks, use the data to find the cause, not only restart it."),
-           ("Planned changes", "Before a firewall change or a system move, write down the risk, the before and after, how to test it and how to undo it."),
-           ("Evaluating tools", "Testing Wazuh for security monitoring, and listing its upkeep, backup and restore work before recommending it."),
-           ("Asset management", "Wrote the device inventory in the company’s internal system: staff confirm what they hold, and IT sees who hasn’t answered and reminds them."),
-           ("Reporting to managers", "Write short reports in plain words: the problem, the options and what I recommend.")]),
+          [("Network", "A pair of routers that cover for each other, several internet lines, VLANs and VPN."),
+           ("Security", "Browser security settings based on the CIS benchmark, tried on a small group first. Testing Wazuh."),
+           ("Accounts and devices", "Access by role, taken back when people leave. Wrote the device inventory in the internal system."),
+           ("Incidents and changes", "Find the cause from Grafana data. Every risky change has a written test and a way back.")]),
          ("Freelance developer", "Clients in Vietnam, Australia and New Zealand",
-          [("Websites", "WordPress sites for a restaurant, an accounting firm, an interior designer, a contractor and a film producer."),
-           ("Moving systems", "Moved LHBdesign from WordPress to Next.js, with its hosting and backups."),
+          [("Websites", "Five WordPress sites, from design to maintenance. Moved LHBdesign from WordPress to Next.js."),
            ("Desktop app", "Runs on Windows, with automatic tests and builds.")])],
     skills_h="What I look after",
-    skills=[("Servers and hosting", "Ubuntu VPS, Docker, reverse proxies, cPanel, Cloudflare, DNS, HTTPS.", "Wrote a setup script that takes a fresh Ubuntu VPS to firewall, automatic security updates and Docker in one command."),
-            ("Code", "Node.js, TypeScript, Python, Bash and SQL. Next.js and React for the web, WordPress, Electron for Windows apps, MariaDB and Supabase for data.", "Rebuilt an architecture studio’s WordPress site in Next.js, with an admin panel its staff use to publish projects."),
-            ("Security", "Firewalls, two-factor sign-in, access rights, SPF, DKIM and DMARC for email. Testing Wazuh.", "Found a mail-signing key in DNS that no longer matched the server, a fault that can send a company’s email to spam."),
-            ("Monitoring", "Grafana, Prometheus, Loki, alerts to Telegram.", "Slowed a 42-panel network dashboard from a refresh every 5 seconds to every minute, because the monitoring itself had become the load."),
-            ("Office network", "MikroTik routers, VLANs, WireGuard VPN, UniFi Wi-Fi.", "Tracked a fault where only Windows laptops lost internet on one network, ruling out the line and the router first."),
-            ("People and devices", "Google Workspace, Mac device management, new accounts and access.", "Walked colleagues who aren’t technical through enrolling their own laptop, one screen at a time."),
-            ("AWS and DevOps, junior level", "GitHub Actions for tests and builds. Learning EC2, S3, IAM, Lambda, Terraform and Ansible.", "Updated a Python Lambda that turns monitoring data into a report and saves it to S3. A colleague wrote the Terraform and Ansible around it, and I’m learning from that code.")],
-    how_h="How I work",
-    how=[("Every risky step has a way back", "When I moved LHBdesign off WordPress, the script to undo the move was ready before the move. If a new release fails its health check, the old one comes back by itself."),
-         ("You see it before the public does", "Changes go to a staging address first. They go live once you have looked at them and said yes."),
-         ("A backup counts once it has been restored", "Copies are encrypted and kept away from the server. I test the restore, not only the backup."),
-         ("You get plain answers", "What is done, what isn’t, and what I need from you. If I’m not sure about something, I tell you.")],
+    skills=[("Servers and hosting", "Ubuntu VPS, Docker, reverse proxies, cPanel, Cloudflare, DNS, HTTPS"),
+            ("Code", "Node.js, TypeScript, Python, Bash, SQL, Next.js, React, WordPress, Electron"),
+            ("Security", "Firewalls, two-factor sign-in, access rights, SPF, DKIM, DMARC"),
+            ("Monitoring", "Grafana, Prometheus, Loki, alerts to Telegram"),
+            ("Network and devices", "MikroTik, VLAN, WireGuard, UniFi, Google Workspace, Mac management"),
+            ("AWS and DevOps, junior level", "GitHub Actions. Learning EC2, S3, IAM, Lambda, Terraform, Ansible")],
     plan_h="If you hand me your server",
     plan=[("First", "I list what you have: servers, domains, certificates, accounts, and who holds each password. Everything stays in your name."),
           ("Set up", "A clean VPS with key-only sign-in, only the ports it needs, Docker, HTTPS and automatic security updates."),
@@ -61,12 +49,7 @@ EN = dict(
            v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["DNS, caching,", "blocks bad traffic"]), live="Live server", live2="key-only sign-in, web ports only",
            px=("HTTPS proxy", ["certificates"]), app=("Website", ["in Docker"]), db=("Database", ["not public"]), bk=("Backups", ["daily, encrypted,", "another provider"]),
            git=("New code", ["on GitHub"]), ci=("Tests, build", ["run by themselves"]), st=("Staging copy", ["same setup, private address"]), ok="you approve", short=["alerts to me", "and to you"], mon=("Monitoring", ["downtime, disk, certificate:", "alerts to me and to you"])),
-    model=[("Bad traffic meets a filter first", "Cloudflare filters traffic and serves images from a location near the visitor."),
-           ("One clean server", "Each part runs separately, so updating the website doesn’t touch the database."),
-           ("Customer data stays inside", "The database can’t be reached from the internet, only from the website."),
-           ("No surprises on the live site", "Every change is tested and shown to you first. If a release fails its check, the old one comes back."),
-           ("The data outlives the server", "Backups sit with another provider, and I test restoring them."),
-           ("Problems are noticed early", "Alerts cover downtime, a full disk and a certificate about to expire.")],
+    model=["Filters bad traffic before it reaches the server.", "Each part runs separately.", "The database is closed to the internet.", "You see every change before it goes live.", "Restores are tested, not only backups.", "Alerts for downtime, disk space and certificates."],
     work_h="Some things I’ve built", work_intro="Six live websites, for a sense of my style and the kind of businesses I’ve worked with. On the WordPress sites I did all of it: design, build, hosting and maintenance.",
     work=["Architecture visualisation studio. Next.js, admin panel, hosting, backups.", "Vietnamese restaurant in New Zealand. WordPress.", "Interior design in Vietnam. WordPress.",
           "Accountants for small businesses in Australia. WordPress.", "Environmental and solar contractor in Da Nang. WordPress.", "Film production for hotels and resorts in Vietnam. WordPress."],
@@ -76,41 +59,29 @@ EN = dict(
 VI = dict(
     lang="vi", base="../", title="Vu Le Thanh, quản trị hệ thống và lập trình",
     desc="Quản trị hệ thống và lập trình viên tự do tại Đà Nẵng. Máy chủ, code, bảo trì và bảo mật, một người lo trọn.",
-    skip="Tới nội dung chính", menu="menu", theme=("Chuyển sang nền ", "sáng", "tối"), nav=[("about", "giới thiệu"), ("experience", "kinh nghiệm"), ("skills", "kỹ năng"), ("model", "mô hình mẫu"), ("work", "sản phẩm"), ("contact", "liên hệ")],
+    skip="Tới nội dung chính", menu="menu", theme=("Chuyển sang nền ", "sáng", "tối"), nav=[("about", "giới thiệu"), ("skills", "kỹ năng"), ("experience", "kinh nghiệm"), ("work", "sản phẩm"), ("plan", "cách bắt đầu"), ("contact", "liên hệ")],
     lead="Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.",
     sub="Bốn năm làm IT. Sống ở Đà Nẵng, làm việc với khách hàng trong và ngoài nước.",
     cta="Gửi email", about_h="Về tôi",
-    about=["Tôi là quản trị hệ thống. Công việc hằng ngày là router, Wi-Fi, laptop, tài khoản, và những bảng theo dõi cho biết khi nào một trong số đó cần xử lý. Hiện tôi đang phát triển thêm theo hướng DevOps, bắt đầu từ AWS.",
-           "Tôi cũng nhận dự án riêng: website, ứng dụng web và ứng dụng desktop. Làm cả hai khiến cách tôi xây sản phẩm khác đi. Tôi biết máy chủ chịu được đến đâu vì tự tay dựng nó, và biết ứng dụng cần gì vì chính tôi viết ra. Khi có sự cố, bạn không phải đoán nên gọi lập trình viên hay bên hosting.",
-           "Tôi làm việc cùng công cụ AI và nói thẳng điều đó. AI giúp tôi nhanh hơn, nhưng không quyết định thứ gì được lên thật. Việc đó dựa vào kiểm thử, bản chạy thử và chính tôi mở trình duyệt ra xem."],
+    about=["Tôi phụ trách mạng, tài khoản và máy chủ toàn thời gian cho một công ty, đồng thời làm website và ứng dụng cho khách hàng riêng. Khi có sự cố, bạn không phải đoán nên gọi lập trình viên hay bên hosting.",
+           "Tôi dùng công cụ AI và nói thẳng điều đó. AI giúp tôi nhanh hơn, còn thứ gì được lên thật là do kiểm thử, bản chạy thử và chính tôi mở trình duyệt ra xem."],
     exp_h="Kinh nghiệm",
     exp_intro="Bốn năm làm IT. Hiện tôi làm song song hai vai trò.",
     exp=[("Quản trị hệ thống", "Công ty phần mềm, toàn thời gian",
-          [("Mạng và đường truyền", "Vận hành mạng văn phòng với cặp router dự phòng cho nhau, nhiều đường internet, VLAN riêng cho từng nhóm và VPN cho người làm từ xa."),
-           ("Chính sách bảo mật", "Đưa cấu hình bảo mật trình duyệt theo chuẩn CIS vào máy nhân viên: nghiên cứu, thử trên nhóm nhỏ, rồi triển khai rộng hơn."),
-           ("Tài khoản và quyền truy cập", "Cấp quyền theo đúng vai trò cho người mới, thu hồi khi họ nghỉ việc hoặc chuyển dự án, và quản lý máy Mac từ xa."),
-           ("Giám sát và xử lý sự cố", "Theo dõi mạng và máy chủ bằng Grafana, cảnh báo về Telegram. Khi có sự cố, dùng số liệu để tìm nguyên nhân, không chỉ khởi động lại."),
-           ("Thay đổi có kế hoạch", "Trước khi sửa firewall hay chuyển hệ thống, viết rõ rủi ro, trước và sau khác gì, cách kiểm tra và cách quay lại."),
-           ("Đánh giá công cụ mới", "Đang thử nghiệm Wazuh để giám sát bảo mật, liệt kê việc bảo trì, sao lưu và khôi phục trước khi đề xuất dùng."),
-           ("Quản lý tài sản", "Viết phần kiểm kê thiết bị cho hệ thống nội bộ: nhân viên tự xác nhận máy mình đang giữ, IT thấy ai chưa trả lời và gửi nhắc."),
-           ("Báo cáo cho quản lý", "Viết báo cáo ngắn bằng lời dễ hiểu: vấn đề là gì, có những phương án nào và tôi đề xuất gì.")]),
+          [("Mạng", "Cặp router dự phòng cho nhau, nhiều đường internet, VLAN và VPN."),
+           ("Bảo mật", "Cấu hình bảo mật trình duyệt theo chuẩn CIS, thử trên nhóm nhỏ trước. Đang thử nghiệm Wazuh."),
+           ("Tài khoản và thiết bị", "Cấp quyền theo vai trò, thu hồi khi nghỉ việc. Viết phần kiểm kê thiết bị cho hệ thống nội bộ."),
+           ("Sự cố và thay đổi", "Tìm nguyên nhân từ số liệu Grafana. Thay đổi rủi ro nào cũng có cách kiểm tra và đường quay lại.")]),
          ("Lập trình viên tự do", "Khách hàng ở Việt Nam, Úc và New Zealand",
-          [("Website", "WordPress cho nhà hàng, công ty kế toán, đơn vị nội thất, nhà thầu và đơn vị làm phim."),
-           ("Chuyển hệ thống", "Chuyển LHBdesign từ WordPress sang Next.js, lo cả hosting và backup."),
+          [("Website", "Năm website WordPress, từ thiết kế đến bảo trì. Chuyển LHBdesign từ WordPress sang Next.js."),
            ("Ứng dụng desktop", "Chạy trên Windows, có kiểm thử và build tự động.")])],
     skills_h="Những gì tôi phụ trách",
-    skills=[("Máy chủ và hosting", "VPS Ubuntu, Docker, reverse proxy, cPanel, Cloudflare, DNS, HTTPS.", "Viết script đưa một VPS Ubuntu mới tinh đến lúc có tường lửa, tự cập nhật bảo mật và Docker chỉ bằng một lệnh."),
-            ("Code", "Node.js, TypeScript, Python, Bash và SQL. Next.js và React cho web, WordPress, Electron cho ứng dụng Windows, MariaDB và Supabase cho dữ liệu.", "Viết lại website WordPress của một studio kiến trúc bằng Next.js, kèm trang quản trị để nhân viên tự đăng dự án."),
-            ("Bảo mật", "Tường lửa, đăng nhập hai lớp, phân quyền, SPF, DKIM và DMARC cho email. Đang thử nghiệm Wazuh.", "Tìm ra khóa ký email trên DNS không còn khớp với máy chủ, lỗi có thể khiến email công ty rơi vào thư rác."),
-            ("Giám sát", "Grafana, Prometheus, Loki, cảnh báo qua Telegram.", "Giảm nhịp tải của bảng theo dõi mạng 42 ô từ 5 giây xuống 1 phút một lần, vì chính việc giám sát đã trở thành gánh nặng."),
-            ("Mạng văn phòng", "Router MikroTik, VLAN, VPN WireGuard, Wi-Fi UniFi.", "Truy lỗi chỉ laptop Windows mất internet trên một mạng, bắt đầu bằng việc loại trừ đường truyền và router."),
-            ("Con người và thiết bị", "Google Workspace, quản lý máy Mac, cấp tài khoản và quyền truy cập.", "Hướng dẫn đồng nghiệp không rành kỹ thuật tự cài máy, từng màn hình một."),
-            ("AWS và DevOps, mức fresher", "GitHub Actions để chạy kiểm thử và build. Đang học EC2, S3, IAM, Lambda, Terraform và Ansible.", "Cập nhật một hàm Lambda viết bằng Python, chuyển dữ liệu giám sát thành báo cáo rồi lưu vào S3. Phần Terraform và Ansible do đồng nghiệp viết, và tôi đang học từ chính code đó.")],
-    how_h="Cách tôi làm việc",
-    how=[("Bước rủi ro nào cũng có đường lui", "Khi chuyển LHBdesign khỏi WordPress, script để quay lại đã sẵn sàng trước khi chuyển. Nếu bản mới không qua được bước kiểm tra, bản cũ tự động trở lại."),
-         ("Bạn xem trước, khách xem sau", "Mọi thay đổi lên địa chỉ chạy thử trước. Bạn xem và đồng ý thì mới lên thật."),
-         ("Backup chỉ đáng tin khi đã khôi phục thử", "Bản sao được mã hóa và để ngoài máy chủ. Tôi thử cả bước khôi phục, không chỉ bước sao lưu."),
-         ("Bạn nhận câu trả lời rõ ràng", "Việc gì xong, việc gì chưa, và tôi cần gì từ bạn. Điều gì chưa chắc, tôi nói là chưa chắc.")],
+    skills=[("Máy chủ và hosting", "VPS Ubuntu, Docker, reverse proxy, cPanel, Cloudflare, DNS, HTTPS"),
+            ("Code", "Node.js, TypeScript, Python, Bash, SQL, Next.js, React, WordPress, Electron"),
+            ("Bảo mật", "Tường lửa, đăng nhập hai lớp, phân quyền, SPF, DKIM, DMARC"),
+            ("Giám sát", "Grafana, Prometheus, Loki, cảnh báo qua Telegram"),
+            ("Mạng và thiết bị", "MikroTik, VLAN, WireGuard, UniFi, Google Workspace, quản lý máy Mac"),
+            ("AWS và DevOps, mức fresher", "GitHub Actions. Đang học EC2, S3, IAM, Lambda, Terraform, Ansible")],
     plan_h="Nếu bạn giao máy chủ cho tôi",
     plan=[("Đầu tiên", "Tôi lập danh sách những gì bạn đang có: máy chủ, tên miền, chứng chỉ, tài khoản, và ai giữ mật khẩu nào. Tất cả vẫn đứng tên bạn."),
           ("Dựng", "Một VPS sạch, chỉ đăng nhập bằng khóa, chỉ mở cổng cần dùng, có Docker, HTTPS và tự cập nhật bảo mật."),
@@ -122,12 +93,7 @@ VI = dict(
            v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["DNS, bộ nhớ đệm,", "chặn truy cập xấu"]), live="Máy chủ chính", live2="đăng nhập bằng khóa, chỉ mở cổng web",
            px=("Proxy HTTPS", ["chứng chỉ"]), app=("Website", ["trong Docker"]), db=("Dữ liệu", ["chỉ nội bộ"]), bk=("Backup", ["hằng ngày, mã hóa,", "nhà cung cấp khác"]),
            git=("Code mới", ["trên GitHub"]), ci=("Kiểm thử, build", ["chạy tự động"]), st=("Bản chạy thử", ["cấu hình giống hệt, địa chỉ riêng"]), ok="bạn duyệt", short=["báo cho tôi", "và bạn"], mon=("Giám sát", ["web, ổ đĩa, chứng chỉ:", "báo cho tôi và bạn"])),
-    model=[("Truy cập xấu dừng ở vòng ngoài", "Cloudflare lọc truy cập và gửi hình ảnh từ nơi gần khách nhất."),
-           ("Một máy chủ gọn gàng", "Mỗi phần chạy riêng, nên cập nhật website không đụng tới dữ liệu."),
-           ("Dữ liệu khách hàng nằm bên trong", "Cơ sở dữ liệu không mở ra internet, chỉ website kết nối được."),
-           ("Web thật không có bất ngờ", "Mọi thay đổi được kiểm thử và bạn xem trước. Bản mới không qua được bước kiểm tra thì bản cũ tự trở lại."),
-           ("Hỏng máy chủ, vẫn còn dữ liệu", "Backup nằm ở nhà cung cấp khác, và tôi có thử khôi phục."),
-           ("Có chuyện là biết sớm", "Cảnh báo khi web ngừng chạy, ổ đĩa đầy hoặc chứng chỉ sắp hết hạn.")],
+    model=["Lọc truy cập xấu trước khi tới máy chủ.", "Mỗi phần chạy tách riêng.", "Cơ sở dữ liệu không mở ra internet.", "Bạn xem mọi thay đổi trước khi lên thật.", "Có thử khôi phục, không chỉ sao lưu.", "Báo khi web ngừng, đầy ổ đĩa, sắp hết chứng chỉ."],
     work_h="Vài thứ tôi đã làm", work_intro="Sáu website đang chạy, để bạn hình dung phong cách của tôi và những doanh nghiệp tôi từng làm cùng. Các website WordPress do tôi làm trọn: thiết kế, dựng trang, hosting và bảo trì.",
     work=["Studio diễn họa kiến trúc. Next.js, trang quản trị, hosting, backup.", "Nhà hàng Việt ở New Zealand. WordPress.", "Thiết kế nội thất tại Việt Nam. WordPress.",
           "Kế toán cho doanh nghiệp nhỏ ở Úc. WordPress.", "Nhà thầu môi trường và điện mặt trời tại Đà Nẵng. WordPress.", "Sản xuất phim cho khách sạn, resort tại Việt Nam. WordPress."],
@@ -225,24 +191,21 @@ def page(t):
 </header>
 <main>
 <section id="about"><div class="wrap"><h2>{e(t['about_h'])}</h2><div class="about">{''.join(f'<p>{e(p)}</p>' for p in t['about'])}</div></div></section>
+<section id="skills"><div class="wrap"><h2>{e(t['skills_h'])}</h2><dl class="tools">
+{''.join(f'<div><dt>{e(h)}</dt><dd>{e(x)}</dd></div>' for h, x in t['skills'])}
+</dl></div></section>
 <section id="experience"><div class="wrap"><h2>{e(t['exp_h'])}</h2><div><p class="intro lead2">{e(t['exp_intro'])}</p><div class="layers exp">
 {''.join(f'<div class="layer"><div><h3>{e(n)}</h3><p class="muted">{e(o)}</p></div><ul>{"".join(f"<li><b>{e(h)}</b>{e(x)}</li>" for h, x in xs)}</ul></div>' for n, o, xs in t['exp'])}
 </div></div></div></section>
-<section id="skills"><div class="wrap"><h2>{e(t['skills_h'])}</h2><div><div class="layers">
-{''.join(f'<div class="layer"><div><h3>{e(h)}</h3><p class="muted">{e(s)}</p></div><p>{e(x)}</p></div>' for h, s, x in t['skills'])}
+<section id="work"><div class="wrap"><h2>{e(t['work_h'])}</h2><div><p class="intro muted">{e(t['work_intro'])}</p><div class="work">
+{''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{b}img/{k}.jpg" alt="" width="720" height="450" loading="lazy"><h3>{e(n)}</h3><p>{e(x)}</p></a>' for (k, n, u), x in zip(SITES, t['work']))}
 </div></div></div></section>
-<section id="how"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="rules">
-{''.join(f'<div><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in t['how'])}
-</div></div></section>
 <section id="plan"><div class="wrap"><h2>{e(t['plan_h'])}</h2><div><ol class="plan">
 {''.join(f'<li><b>{e(h)}</b><span>{e(x)}</span></li>' for h, x in t['plan'])}
 </ol></div></div></section>
 <section id="model"><div class="wrap"><h2>{e(t['model_h'])}</h2><p class="intro lead2">{e(t['model_intro'])}</p>
 <figure class="full">{wide(t['d'])}{narrow(t['d'])}</figure>
-<ol class="legend full">{''.join(f'<li><h3>{e(h)}</h3><p>{e(x)}</p></li>' for h, x in t['model'])}</ol></div></section>
-<section id="work"><div class="wrap"><h2>{e(t['work_h'])}</h2><div><p class="intro muted">{e(t['work_intro'])}</p><div class="work">
-{''.join(f'<a href="{u}" target="_blank" rel="noopener"><img src="{b}img/{k}.jpg" alt="" width="720" height="450" loading="lazy"><h3>{e(n)}</h3><p>{e(x)}</p></a>' for (k, n, u), x in zip(SITES, t['work']))}
-</div></div></div></section>
+<ol class="legend full">{''.join(f'<li>{e(x)}</li>' for x in t['model'])}</ol></div></section>
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
 <dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd><a href="tel:{TEL}">{TEL_SHOWN}</a></dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
