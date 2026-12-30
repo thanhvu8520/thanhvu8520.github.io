@@ -66,7 +66,7 @@ EN = dict(
     work=["Architecture visualisation studio. Next.js, admin panel, hosting, backups.", "Vietnamese restaurant in New Zealand. WordPress.", "Interior design in Vietnam. WordPress.",
           "Accountants for small businesses in Australia. WordPress.", "Environmental and solar contractor in Da Nang. WordPress.", "Film production for hotels and resorts in Vietnam. WordPress."],
     end_h="Contact", end="Tell me what you’re running now and what worries you about it. I’ll tell you what I would do first.",
-    dl=("Email", "Phone", "GitHub"))
+    dl=("Email", "Phone"))
 
 VI = dict(
     lang="vi", base="../", title="Vu Le Thanh, quản trị hệ thống và lập trình",
@@ -120,7 +120,7 @@ VI = dict(
     work=["Studio diễn họa kiến trúc. Next.js, trang quản trị, hosting, backup.", "Nhà hàng Việt ở New Zealand. WordPress.", "Thiết kế nội thất tại Việt Nam. WordPress.",
           "Kế toán cho doanh nghiệp nhỏ ở Úc. WordPress.", "Nhà thầu môi trường và điện mặt trời tại Đà Nẵng. WordPress.", "Sản xuất phim cho khách sạn, resort tại Việt Nam. WordPress."],
     end_h="Liên hệ", end="Hãy kể tôi nghe bạn đang chạy những gì và lo nhất điều gì. Tôi sẽ nói việc mình sẽ làm đầu tiên.",
-    dl=("Email", "Điện thoại", "GitHub"))
+    dl=("Email", "Điện thoại"))
 
 
 def box(x, y, w, h, part, n=None, cls="b"):
@@ -286,7 +286,7 @@ def page(t):
 {slides(t)}
 <h3 class="sec">{e(t['sec_h'])}</h3><dl class="tools sec">{''.join(f'<div><dt>{e(h)}</dt><dd>{e(x)}</dd></div>' for h, x in t['sec'])}</dl></div></section>
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
-<dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd>{PHONE}</dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
+<dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd>{PHONE}</dd></dl></div></div></section>
 </main>
 <script>
 const root=document.documentElement,btn=document.querySelector(".theme");const tip=()=>btn.title=btn.innerText.trim();btn.hidden=false;tip();
