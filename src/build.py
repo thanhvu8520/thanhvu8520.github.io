@@ -179,6 +179,11 @@ def narrow(d):
     return "".join(o).replace("url(#a)", "url(#a2)").replace("url(#ga)", "url(#ga2)") + "</svg>"
 
 
+ICON = '<svg class="ico {0}" viewBox="0 0 24 24" aria-hidden="true">{1}</svg>'
+SUN = ICON.format("to-light", '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>')
+MOON = ICON.format("to-dark", '<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/>')
+
+
 def page(t):
     e = escape
     b = t["base"]
@@ -210,7 +215,7 @@ def page(t):
 <a class="skip" href="#about">{e(t['skip'])}</a>
 <header class="wrap">
 <nav><details class="menu"><summary>{e(t['menu'])}</summary><ul>{links}</ul></details><ul class="bar">{links}</ul>
-<div class="langs"><button class="theme" type="button" hidden><span class="sr">{e(t["theme"][0])}</span><span class="to-light">{e(t["theme"][1])}</span><span class="to-dark">{e(t["theme"][2])}</span></button><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
+<div class="langs"><button class="theme" type="button" hidden>{SUN}{MOON}<span class="sr">{e(t["theme"][0])}<span class="to-light">{e(t["theme"][1])}</span><span class="to-dark">{e(t["theme"][2])}</span></span></button><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
 <div class="hero">
 <div><h1>Vu Le Thanh</h1>
 <p class="lead">{e(t['lead'])}</p>
@@ -245,8 +250,8 @@ def page(t):
 <dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd><a href="tel:{TEL}">{TEL_SHOWN}</a></dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
 <script>
-const root=document.documentElement,btn=document.querySelector(".theme");btn.hidden=false;
-btn.addEventListener("click",()=>{{const t=root.dataset.theme=="light"?"dark":"light";root.dataset.theme=t;document.querySelector("[name=theme-color]").content=t=="light"?"#f4f6f2":"#0f1512";try{{localStorage.theme=t}}catch(e){{}}}});
+const root=document.documentElement,btn=document.querySelector(".theme");const tip=()=>btn.title=btn.innerText.trim();btn.hidden=false;tip();
+btn.addEventListener("click",()=>{{const t=root.dataset.theme=="light"?"dark":"light";root.dataset.theme=t;document.querySelector("[name=theme-color]").content=t=="light"?"#f4f6f2":"#0f1512";tip();try{{localStorage.theme=t}}catch(e){{}}}});
 document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
 </body>
 </html>

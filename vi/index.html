@@ -16,13 +16,13 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="../style.css?v=6bafb10a">
+<link rel="stylesheet" href="../style.css?v=b1d26824">
 </head>
 <body>
 <a class="skip" href="#about">Tới nội dung chính</a>
 <header class="wrap">
 <nav><details class="menu"><summary>menu</summary><ul><li><a href="#about">giới thiệu</a></li><li><a href="#experience">kinh nghiệm</a></li><li><a href="#skills">kỹ năng</a></li><li><a href="#uiux">UI/UX</a></li><li><a href="#model">mô hình mẫu</a></li><li><a href="#work">sản phẩm</a></li><li><a href="#contact">liên hệ</a></li></ul></details><ul class="bar"><li><a href="#about">giới thiệu</a></li><li><a href="#experience">kinh nghiệm</a></li><li><a href="#skills">kỹ năng</a></li><li><a href="#uiux">UI/UX</a></li><li><a href="#model">mô hình mẫu</a></li><li><a href="#work">sản phẩm</a></li><li><a href="#contact">liên hệ</a></li></ul>
-<div class="langs"><button class="theme" type="button" hidden><span class="sr">Chuyển sang nền </span><span class="to-light">sáng</span><span class="to-dark">tối</span></button><a href="../" lang="en" hreflang="en" title="English">EN</a><a href="./" lang="vi" hreflang="vi" title="Tiếng Việt" aria-current="page">VI</a></div></nav>
+<div class="langs"><button class="theme" type="button" hidden><svg class="ico to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="ico to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg><span class="sr">Chuyển sang nền <span class="to-light">sáng</span><span class="to-dark">tối</span></span></button><a href="../" lang="en" hreflang="en" title="English">EN</a><a href="./" lang="vi" hreflang="vi" title="Tiếng Việt" aria-current="page">VI</a></div></nav>
 <div class="hero">
 <div><h1>Vu Le Thanh</h1>
 <p class="lead">Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.</p>
@@ -57,8 +57,8 @@
 <dl><dt>Email</dt><dd><a href="mailto:thanhvu8520@gmail.com">thanhvu8520@gmail.com</a></dd><dt>Điện thoại</dt><dd><a href="tel:+84359810198">+84 35 981 0198</a></dd><dt>GitHub</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
 <script>
-const root=document.documentElement,btn=document.querySelector(".theme");btn.hidden=false;
-btn.addEventListener("click",()=>{const t=root.dataset.theme=="light"?"dark":"light";root.dataset.theme=t;document.querySelector("[name=theme-color]").content=t=="light"?"#f4f6f2":"#0f1512";try{localStorage.theme=t}catch(e){}});
+const root=document.documentElement,btn=document.querySelector(".theme");const tip=()=>btn.title=btn.innerText.trim();btn.hidden=false;tip();
+btn.addEventListener("click",()=>{const t=root.dataset.theme=="light"?"dark":"light";root.dataset.theme=t;document.querySelector("[name=theme-color]").content=t=="light"?"#f4f6f2":"#0f1512";tip();try{localStorage.theme=t}catch(e){}});
 document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
 </body>
 </html>
