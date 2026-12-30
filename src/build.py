@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds index.html (English) and vi/index.html (Vietnamese). Edit the text below, then run: python3 src/build.py"""
+"""Builds en/index.html (English), vi/index.html (Vietnamese) and index.html (the bare address, English too). Edit the text below, then run: python3 src/build.py"""
 import re
 import setups
 from hashlib import md5
@@ -230,8 +230,8 @@ setInterval(()=>{if(!on||play.hidden||!seen||document.hidden||track.matches(":ho
 def page(t):
     e = escape
     b = t["base"]
-    url = "https://thanhvu8520.github.io/" + ("vi/" if t["lang"] == "vi" else "")
-    en_href, vi_href = ("../", "./") if t["lang"] == "vi" else ("./", "vi/")
+    url = f"https://thanhvu8520.github.io/{t['lang']}/"  # the bare address shows English and names /en/ as its real one
+    en_href, vi_href = f'{t["base"]}en/', f'{t["base"]}vi/'
     links = "".join(f'<li><a href="#{i}">{escape(n)}</a></li>' for i, n in t["nav"])
     cur = lambda l: ' aria-current="page"' if l == t["lang"] else ""
     return f"""<!doctype html>
@@ -242,8 +242,9 @@ def page(t):
 <title>{e(t['title'])}</title>
 <meta name="description" content="{e(t['desc'])}">
 <link rel="canonical" href="{url}">
-<link rel="alternate" hreflang="en" href="https://thanhvu8520.github.io/">
+<link rel="alternate" hreflang="en" href="https://thanhvu8520.github.io/en/">
 <link rel="alternate" hreflang="vi" href="https://thanhvu8520.github.io/vi/">
+<link rel="alternate" hreflang="x-default" href="https://thanhvu8520.github.io/">
 <meta property="og:type" content="profile"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:image" content="https://thanhvu8520.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
@@ -297,6 +298,8 @@ document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a
 
 
 (ROOT / "index.html").write_text(page(EN))
+(ROOT / "en").mkdir(exist_ok=True)
+(ROOT / "en/index.html").write_text(page({**EN, "base": "../"}))
 (ROOT / "vi").mkdir(exist_ok=True)
 (ROOT / "vi/index.html").write_text(page(VI))
-print("built index.html and vi/index.html")
+print("built index.html, en/index.html and vi/index.html")
