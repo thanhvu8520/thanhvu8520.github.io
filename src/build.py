@@ -15,7 +15,7 @@ SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigo
 EN = dict(
     lang="en", base="", title="Vu Le Thanh, system administrator and developer",
     desc="System administrator and freelance developer in Da Nang, Vietnam. Servers, code, maintenance and security, handled by one person.",
-    skip="Skip to content", menu="menu", theme=("Switch to ", "light", "dark"), nav=[("about", "about"), ("experience", "experience"), ("skills", "skills"), ("uiux", "UI/UX"), ("model", "sample setup"), ("work", "work"), ("contact", "contact")],
+    skip="Skip to content", menu="menu", theme=("Switch to ", "light", "dark"), nav=[("about", "about"), ("experience", "experience"), ("skills", "skills"), ("model", "sample setup"), ("work", "work"), ("contact", "contact")],
     lead="System administrator who also writes the code. I set up the server, build what runs on it, and stay to look after both.",
     sub="Four years in IT. Based in Da Nang, Vietnam, working with clients in Vietnam and abroad.",
     cta="Email me", about_h="About me",
@@ -37,11 +37,6 @@ EN = dict(
           [("Websites", "WordPress sites for a restaurant, an accounting firm, an interior designer, a contractor and a film producer."),
            ("Moving systems", "Moved LHBdesign from WordPress to Next.js, with its hosting and backups."),
            ("Desktop app", "Runs on Windows, with automatic tests and builds.")])],
-    ux_h="UI/UX", ux_intro="I design for the person who has to use the screen every day, often someone who isn’t technical.",
-    ux=[("Drafts before code", "I draw the screens first and compare several directions. For one desktop app I made six before building any of them."),
-        ("Forms that explain themselves", "On a company’s internal system I added help notes and marked the required fields on leave, overtime, equipment and repair requests."),
-        ("One interface, every situation", "Phone and desktop, light and dark, Vietnamese and English. Loading, empty and error screens are designed too."),
-        ("Readable and reachable", "I check text contrast, button size and keyboard use in a real browser, not by eye.")],
     skills_h="What I look after",
     skills=[("Servers and hosting", "Ubuntu VPS, Docker, reverse proxies, cPanel, Cloudflare, DNS, HTTPS.", "Wrote a setup script that takes a fresh Ubuntu VPS to firewall, automatic security updates and Docker in one command."),
             ("Code", "Node.js, TypeScript, Python, Bash and SQL. Next.js and React for the web, WordPress, Electron for Windows apps, MariaDB and Supabase for data.", "Rebuilt an architecture studio’s WordPress site in Next.js, with an admin panel its staff use to publish projects."),
@@ -81,7 +76,7 @@ EN = dict(
 VI = dict(
     lang="vi", base="../", title="Vu Le Thanh, quản trị hệ thống và lập trình",
     desc="Quản trị hệ thống và lập trình viên tự do tại Đà Nẵng. Máy chủ, code, bảo trì và bảo mật, một người lo trọn.",
-    skip="Tới nội dung chính", menu="menu", theme=("Chuyển sang nền ", "sáng", "tối"), nav=[("about", "giới thiệu"), ("experience", "kinh nghiệm"), ("skills", "kỹ năng"), ("uiux", "UI/UX"), ("model", "mô hình mẫu"), ("work", "sản phẩm"), ("contact", "liên hệ")],
+    skip="Tới nội dung chính", menu="menu", theme=("Chuyển sang nền ", "sáng", "tối"), nav=[("about", "giới thiệu"), ("experience", "kinh nghiệm"), ("skills", "kỹ năng"), ("model", "mô hình mẫu"), ("work", "sản phẩm"), ("contact", "liên hệ")],
     lead="Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.",
     sub="Bốn năm làm IT. Sống ở Đà Nẵng, làm việc với khách hàng trong và ngoài nước.",
     cta="Gửi email", about_h="Về tôi",
@@ -103,11 +98,6 @@ VI = dict(
           [("Website", "WordPress cho nhà hàng, công ty kế toán, đơn vị nội thất, nhà thầu và đơn vị làm phim."),
            ("Chuyển hệ thống", "Chuyển LHBdesign từ WordPress sang Next.js, lo cả hosting và backup."),
            ("Ứng dụng desktop", "Chạy trên Windows, có kiểm thử và build tự động.")])],
-    ux_h="UI/UX", ux_intro="Tôi thiết kế cho người phải dùng màn hình đó mỗi ngày, thường là người không rành kỹ thuật.",
-    ux=[("Vẽ trước, code sau", "Tôi dựng màn hình mẫu và so sánh vài hướng trước. Với một ứng dụng desktop, tôi làm sáu hướng rồi mới bắt đầu xây."),
-        ("Biểu mẫu tự giải thích", "Trên hệ thống nội bộ của một công ty, tôi thêm chú thích và đánh dấu ô bắt buộc cho đơn nghỉ phép, tăng ca, xin thiết bị và sửa chữa."),
-        ("Một giao diện, đủ tình huống", "Điện thoại và máy tính, nền sáng và tối, tiếng Việt và tiếng Anh. Màn hình đang tải, trống và báo lỗi cũng được thiết kế."),
-        ("Dễ đọc, dễ bấm", "Tôi kiểm tra độ tương phản, cỡ nút và thao tác bàn phím trên trình duyệt thật, không ước lượng bằng mắt.")],
     skills_h="Những gì tôi phụ trách",
     skills=[("Máy chủ và hosting", "VPS Ubuntu, Docker, reverse proxy, cPanel, Cloudflare, DNS, HTTPS.", "Viết script đưa một VPS Ubuntu mới tinh đến lúc có tường lửa, tự cập nhật bảo mật và Docker chỉ bằng một lệnh."),
             ("Code", "Node.js, TypeScript, Python, Bash và SQL. Next.js và React cho web, WordPress, Electron cho ứng dụng Windows, MariaDB và Supabase cho dữ liệu.", "Viết lại website WordPress của một studio kiến trúc bằng Next.js, kèm trang quản trị để nhân viên tự đăng dự án."),
@@ -240,9 +230,6 @@ def page(t):
 </div></div></div></section>
 <section id="skills"><div class="wrap"><h2>{e(t['skills_h'])}</h2><div><div class="layers">
 {''.join(f'<div class="layer"><div><h3>{e(h)}</h3><p class="muted">{e(s)}</p></div><p>{e(x)}</p></div>' for h, s, x in t['skills'])}
-</div></div></div></section>
-<section id="uiux"><div class="wrap"><h2>{e(t['ux_h'])}</h2><div><p class="intro lead2">{e(t['ux_intro'])}</p><div class="rules">
-{''.join(f'<div><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in t['ux'])}
 </div></div></div></section>
 <section id="how"><div class="wrap"><h2>{e(t['how_h'])}</h2><div class="rules">
 {''.join(f'<div><h3>{e(h)}</h3><p>{e(x)}</p></div>' for h, x in t['how'])}
