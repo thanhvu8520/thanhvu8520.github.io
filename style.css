@@ -50,7 +50,7 @@ section>.wrap>div>.layers:first-child{border-top:0}.layers:first-child>.layer:fi
 .plan b{font:500 15.5px/1.7 var(--mono);color:var(--accent)}
 
 .tools{border-top:1px solid var(--line)}.tools div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:4px 32px;padding-block:14px;border-bottom:1px solid var(--line)}.tools dt{font-weight:600}.tools dd{margin:0;color:var(--muted)}
-.exp .layer{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:32px}.exp ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;color:var(--muted)}.exp b{display:block;font-weight:600;color:var(--text);margin-bottom:3px}
+.exp .layer{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:32px}.exp ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;color:var(--muted)}.did{margin-top:10px}.did h4{font:500 14px/1.5 var(--mono);color:var(--accent);margin:0 0 12px}.did .tools div:last-child{border-bottom:0;padding-bottom:0}.exp b{display:block;font-weight:600;color:var(--text);margin-bottom:3px}
 .lead2{font-size:18.5px;line-height:1.7}
 
 /* Sample setup. Numbers on the drawing match the list under it. */
