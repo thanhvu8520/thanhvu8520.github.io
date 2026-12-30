@@ -9,13 +9,21 @@ EN = [
          bk=("Backups", ["daily, encrypted,", "another provider"]), mon=("Monitoring", ["alerts to me", "and to you"]),
          legend=["If one server fails, visitors go to the other.", "Servers are updated one at a time, so the site stays up.", "The database only accepts the two web servers.",
                  "The standby takes over if the main database fails.", "Backups come from the standby and don’t slow the site.", "Alerts as soon as one part stops."]),
-    dict(tab="On AWS", when="For traffic that rises and falls, or a company already on AWS.",
+    dict(tab="On AWS", when="For a company already on AWS, or one that wants everything in one place.",
          alt="Visitors pass through Cloudflare into your AWS account, to a load balancer, web servers on EC2 and a private RDS database. Backups and images go to S3, and CloudWatch watches the system and the cost. New code is tested in GitHub Actions and goes live after you approve.",
          v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["DNS, blocks", "bad traffic"]), acc="Your AWS account", acc2="separate rights for each person (IAM)",
-         lb=("Load balancer", ["ALB, HTTPS"]), ec=("Web servers", ["EC2, more when", "it gets busy"]), db=("Database", ["RDS, private network"]), s3=("Storage", ["S3, images and", "locked backups"]),
+         lb=("Load balancer", ["ALB, HTTPS"]), ec=("Web servers", ["EC2, two servers"]), db=("Database", ["RDS, private network"]), s3=("Storage", ["S3, images and", "locked backups"]),
          mon=("Monitoring", ["CloudWatch,", "faults and cost"]), git=("New code", ["GitHub Actions,", "tests, build"]), ok="you approve",
-         legend=["Bad traffic is filtered before it reaches AWS.", "The account is yours, and each person has their own rights.", "Servers are added when it’s busy and removed when it’s quiet.",
+         legend=["Bad traffic is filtered before it reaches AWS.", "The account is yours, and each person has their own rights.", "Two servers, so the site stays up if one fails.",
                  "The database sits in a private network.", "Backups are locked, so nobody can delete them early.", "Alerts for faults, and when the cost passes your limit."]),
+    dict(tab="Scaling on AWS", when="For sales campaigns and sudden jumps in visitors.",
+         alt="Visitors pass through Cloudflare to a load balancer, which shares them across an Auto Scaling group of two to six web servers in two zones. Sign-in sessions sit in a cache, and the database has a standby in the other zone. Heavy jobs go to a queue and are handled by separate workers. CloudWatch measures the load and adds or removes servers.",
+         v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["caching, blocks", "bad traffic"]), lb=("Load balancer", ["shares visitors"]),
+         grp="Auto Scaling group", grp2="2 to 6 servers, two zones", za=("Zone A", ["EC2 servers"]), zb=("Zone B", ["EC2 servers"]),
+         ca=("Cache", ["ElastiCache,", "sign-in sessions"]), db=("Database", ["RDS, standby in", "the other zone"]),
+         q=("Queue", ["SQS, holds", "heavy jobs"]), wk=("Workers", ["more of them when", "jobs pile up"]), mon=("Monitoring", ["CloudWatch,", "measures the load"]), scale="add or remove", tail="→ add or remove → Web servers",
+         legend=["Images and static files come from Cloudflare, so the servers do less.", "At least two servers, in two zones. More when it’s busy, fewer when it’s quiet.", "Sessions live in the cache, so any server can serve any visitor.",
+                 "If the main database fails, RDS switches to the standby.", "Emails and image processing wait in a queue, visitors don’t.", "A limit on the number of servers, and an alert on cost."]),
     dict(tab="Office network", when="For a company with people in the office and working remotely.",
          alt="Two internet lines and a VPN for remote staff reach a pair of routers with a firewall. Behind them, staff, internal servers and guest Wi-Fi are on separate networks. Monitoring sends alerts to Telegram.",
          i1=("Internet 1", ["main line"]), i2=("Internet 2", ["takes over if", "line 1 fails"]), i2s=("Internet 2", ["takes over"]), rem=("Remote staff", ["through the VPN"]),
@@ -35,13 +43,21 @@ VI = [
          bk=("Backup", ["hằng ngày, mã hóa,", "nhà cung cấp khác"]), mon=("Giám sát", ["báo cho tôi", "và bạn"]),
          legend=["Một máy hỏng, khách được chuyển sang máy còn lại.", "Cập nhật từng máy một, web không phải ngừng.", "Database chỉ nhận kết nối từ hai máy chủ web.",
                  "Bản dự phòng thay thế khi database chính hỏng.", "Backup lấy từ bản dự phòng, không làm chậm web.", "Báo ngay khi một phần ngừng chạy."]),
-    dict(tab="Trên AWS", when="Khi lượng khách lên xuống nhiều, hoặc công ty đã dùng AWS.",
+    dict(tab="Trên AWS", when="Khi công ty đã dùng AWS, hoặc muốn mọi thứ ở cùng một nơi.",
          alt="Khách truy cập đi qua Cloudflare vào tài khoản AWS của bạn, tới bộ cân bằng tải, máy chủ web EC2 và database RDS trong mạng riêng. Ảnh và backup nằm ở S3, CloudWatch theo dõi hệ thống và chi phí. Code mới được kiểm thử bằng GitHub Actions và chỉ lên thật khi bạn duyệt.",
          v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["DNS, chặn", "truy cập xấu"]), acc="Tài khoản AWS của bạn", acc2="mỗi người một quyền riêng (IAM)",
-         lb=("Cân bằng tải", ["ALB, HTTPS"]), ec=("Máy chủ web", ["EC2, thêm máy", "khi đông khách"]), db=("Dữ liệu", ["RDS, mạng riêng"]), s3=("Lưu trữ", ["S3, ảnh và", "backup có khóa"]),
+         lb=("Cân bằng tải", ["ALB, HTTPS"]), ec=("Máy chủ web", ["EC2, hai máy"]), db=("Dữ liệu", ["RDS, mạng riêng"]), s3=("Lưu trữ", ["S3, ảnh và", "backup có khóa"]),
          mon=("Giám sát", ["CloudWatch,", "sự cố và chi phí"]), git=("Code mới", ["GitHub Actions,", "kiểm thử, build"]), ok="bạn duyệt",
-         legend=["Lọc truy cập xấu trước khi vào AWS.", "Tài khoản đứng tên bạn, mỗi người một quyền riêng.", "Thêm máy khi đông khách, bớt máy khi vắng.",
+         legend=["Lọc truy cập xấu trước khi vào AWS.", "Tài khoản đứng tên bạn, mỗi người một quyền riêng.", "Hai máy chủ, một máy hỏng thì web vẫn chạy.",
                  "Database nằm trong mạng riêng.", "Backup được khóa, không ai xóa sớm được.", "Báo khi có sự cố và khi chi phí vượt mức bạn đặt."]),
+    dict(tab="AWS tự mở rộng", when="Khi chạy khuyến mãi hoặc lượng khách tăng đột biến.",
+         alt="Khách truy cập đi qua Cloudflare tới bộ cân bằng tải, được chia cho nhóm từ hai đến sáu máy chủ web ở hai khu vực. Phiên đăng nhập nằm ở bộ nhớ đệm, database có bản dự phòng ở khu vực khác. Việc nặng được xếp vào hàng đợi và do máy riêng xử lý. CloudWatch đo tải để thêm hoặc bớt máy.",
+         v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["bộ nhớ đệm, chặn", "truy cập xấu"]), lb=("Cân bằng tải", ["chia đều khách"]),
+         grp="Nhóm máy tự mở rộng", grp2="2 đến 6 máy, hai khu vực", za=("Khu vực A", ["máy chủ EC2"]), zb=("Khu vực B", ["máy chủ EC2"]),
+         ca=("Bộ nhớ đệm", ["ElastiCache,", "phiên đăng nhập"]), db=("Dữ liệu", ["RDS, dự phòng", "ở khu vực khác"]),
+         q=("Hàng đợi", ["SQS, giữ các", "việc nặng"]), wk=("Máy xử lý nền", ["thêm máy khi", "việc dồn lại"]), mon=("Giám sát", ["CloudWatch,", "đo mức tải"]), scale="thêm, bớt máy", tail="→ thêm, bớt máy → Máy chủ web",
+         legend=["Ảnh và file tĩnh lấy từ Cloudflare, máy chủ nhẹ việc hơn.", "Ít nhất hai máy ở hai khu vực. Đông thì thêm, vắng thì bớt.", "Phiên đăng nhập nằm ở bộ nhớ đệm, nên máy nào cũng phục vụ được.",
+                 "Database chính hỏng, RDS chuyển sang bản dự phòng.", "Gửi email, xử lý ảnh xếp hàng chạy nền, khách không phải chờ.", "Có giới hạn số máy và cảnh báo chi phí."]),
     dict(tab="Mạng văn phòng", when="Cho công ty có người làm tại chỗ và làm từ xa.",
          alt="Hai đường internet và VPN cho người làm từ xa đi vào cặp router có firewall. Phía sau, nhân viên, máy chủ nội bộ và Wi-Fi khách nằm ở các mạng riêng. Hệ thống giám sát gửi cảnh báo về Telegram.",
          i1=("Internet 1", ["đường chính"]), i2=("Internet 2", ["chạy thay khi", "đường 1 hỏng"]), i2s=("Internet 2", ["chạy thay"]), rem=("Làm từ xa", ["đi qua VPN"]),
@@ -96,8 +112,9 @@ def drawings(box, dot, way, marks, e):
                     o.append(way(f"M{x1 + w1} {y + h / 2}H{x2 - 2}"))
                 end = y + h
             last = kind
-        if d.get("ok") and key == "aws":
-            o.append(note(30, end + 24, f'→ {d["ok"]} → {d["ec"][0]}'))
+        tail = d.get("tail") or (d.get("ok") and f'→ {d["ok"]} → {d["ec"][0]}')
+        if tail:
+            o.append(note(30, end + 24, tail))
             end += 26
         return svg(d, o, end + 6, "narrow", 340, key + "-n")
 
@@ -116,6 +133,16 @@ def drawings(box, dot, way, marks, e):
         n = [("one", d["v"], None), ("one", d["cf"], 1), ("open", d["acc"], d["acc2"], 2), ("one", d["lb"], None), ("one", d["ec"], 3), ("one", d["db"], 4), ("two", d["s3"], 5, d["mon"], 6), ("close",), ("one", d["git"], None, {"links": ()})]
         return svg(d, o, 470, "wide", 1100, "aws"), stack(d, n, "aws")
 
+    def scaling(d):
+        o = [box(1, 100, 150, 92, d["v"]), box(192, 100, 150, 92, d["cf"], 1), box(383, 100, 140, 92, d["lb"]), frame(564, 16, 250, 254, d["grp"], d["grp2"], 2),
+             box(582, 88, 214, 72, d["za"]), box(582, 176, 214, 72, d["zb"]), box(890, 16, 196, 92, d["ca"], 3), box(890, 178, 196, 92, d["db"], 4),
+             box(383, 350, 160, 92, d["mon"], 6), box(700, 350, 160, 92, d["q"], 5), box(916, 350, 170, 92, d["wk"]),
+             way("M151 146H190"), way("M342 146H381"), way("M523 146H562"), way("M814 62H888"), way("M814 224H888"), way("M453 192V348"),
+             way("M543 396H592V272", "w g"), note(606, 316, d["scale"]), way("M780 270V348"), way("M860 396H914")]
+        n = [("one", d["v"], None), ("one", d["cf"], 1), ("one", d["lb"], None), ("open", d["grp"], d["grp2"], 2), ("two", d["za"], None, d["zb"], None), ("close",),
+             ("two", d["ca"], 3, d["db"], 4), ("two", d["q"], 5, d["wk"], None, {"links": (), "side": True}), ("one", d["mon"], 6, {"links": ()})]
+        return svg(d, o, 470, "wide", 1100, "grow"), stack(d, n, "grow")
+
     def office(d):
         o = [box(1, 16, 176, 92, d["i1"], 1), box(1, 180, 176, 92, d["i2"]), box(1, 344, 176, 92, d["rem"], 3), frame(262, 16, 210, 420, d["rt"], d["rt2"], 2),
              box(287, 104, 160, 92, d["ra"]), box(287, 310, 160, 92, d["rb"]), '<path class="w g" d="M367 196V310"/>',
@@ -125,4 +152,4 @@ def drawings(box, dot, way, marks, e):
              ("two", d["st"], 4, d["gu"], 5), ("two", d["srv"], None, d["mon"], 6, {"links": (80,), "side": True})]
         return svg(d, o, 470, "wide", 1100, "net"), stack(d, n, "net")
 
-    return [always_on, aws, office]
+    return [always_on, aws, scaling, office]
