@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Builds index.html (English) and vi/index.html (Vietnamese). Edit the text below, then run: python3 src/build.py"""
+import re
 from hashlib import md5
 from html import escape
 from pathlib import Path
@@ -150,6 +151,16 @@ SUN = ICON.format("to-light", '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5
 MOON = ICON.format("to-dark", '<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/>')
 
 
+# Chat apps on the same phone number. Logos: Simple Icons (CC0), src/icons/.
+CHATS = [("WhatsApp", f"https://wa.me/{TEL[1:]}"), ("Zalo", f"https://zalo.me/{TEL[1:]}"),
+         ("Viber", f"viber://chat?number=%2B{TEL[1:]}"), ("Telegram", f"https://t.me/{TEL}")]
+SPRITE = '<svg style="display:none" aria-hidden="true">' + "".join(f'<symbol id="i-{n.lower()}" viewBox="0 0 24 24"><path d="{d}"/></symbol>' for n, _ in CHATS
+                                  for d in re.findall(r' d="([^"]+)"', (ROOT / f"src/icons/{n.lower()}.svg").read_text())) + "</svg>"
+PHONE = (f'<span class="phone"><a href="tel:{TEL}">{TEL_SHOWN}</a><span class="chats">' + "".join(
+    f'<a href="{u}" title="{n}" aria-label="{n}"' + (' target="_blank" rel="noopener"' if u.startswith("http") else "") + f'><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{n.lower()}"/></svg></a>'
+    for n, u in CHATS) + "</span></span>")
+
+
 def page(t):
     e = escape
     b = t["base"]
@@ -178,6 +189,7 @@ def page(t):
 <link rel="stylesheet" href="{b}style.css?v={CSS}">
 </head>
 <body>
+{SPRITE}
 <a class="skip" href="#about">{e(t['skip'])}</a>
 <header class="wrap">
 <nav><details class="menu"><summary>{e(t['menu'])}</summary><ul>{links}</ul></details><ul class="bar">{links}</ul>
@@ -186,7 +198,7 @@ def page(t):
 <div><h1>Vu Le Thanh</h1>
 <p class="lead">{e(t['lead'])}</p>
 <p class="sub">{e(t['sub'])}</p>
-<p class="act"><a class="btn" href="mailto:{MAIL}">{e(t['cta'])}</a><a href="tel:{TEL}">{TEL_SHOWN}</a></p></div>
+<p class="act"><a class="btn" href="mailto:{MAIL}">{e(t['cta'])}</a>{PHONE}</p></div>
 </div>
 </header>
 <main>
@@ -207,7 +219,7 @@ def page(t):
 <figure class="full">{wide(t['d'])}{narrow(t['d'])}</figure>
 <ol class="legend full">{''.join(f'<li>{e(x)}</li>' for x in t['model'])}</ol></div></section>
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
-<dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd><a href="tel:{TEL}">{TEL_SHOWN}</a></dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
+<dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd>{PHONE}</dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
 <script>
 const root=document.documentElement,btn=document.querySelector(".theme");const tip=()=>btn.title=btn.innerText.trim();btn.hidden=false;tip();
