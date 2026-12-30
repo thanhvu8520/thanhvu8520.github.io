@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Builds index.html (English) and vi/index.html (Vietnamese). Edit the text below, then run: python3 src/build.py"""
+from hashlib import md5
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CSS = md5((ROOT / "style.css").read_bytes()).hexdigest()[:8]    # so browsers fetch the new styles after a change
 MAIL, TEL, TEL_SHOWN = "thanhvu8520@gmail.com", "+84359810198", "+84 35 981 0198"
 
 SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigon ’60s", "https://saigon60s.co.nz/"),
@@ -13,7 +15,7 @@ SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigo
 EN = dict(
     lang="en", base="", title="Vu Le Thanh, system administrator and developer",
     desc="System administrator and freelance developer in Da Nang, Vietnam. Servers, code, maintenance and security, handled by one person.",
-    skip="Skip to content", menu="menu", nav=[("about", "about"), ("experience", "experience"), ("skills", "skills"), ("uiux", "UI/UX"), ("model", "sample setup"), ("work", "work"), ("contact", "contact")],
+    skip="Skip to content", menu="menu", theme=("Switch to ", "light", "dark"), nav=[("about", "about"), ("experience", "experience"), ("skills", "skills"), ("uiux", "UI/UX"), ("model", "sample setup"), ("work", "work"), ("contact", "contact")],
     lead="System administrator who also writes the code. I set up the server, build what runs on it, and stay to look after both.",
     sub="Four years in IT. Based in Da Nang, Vietnam, working with clients in Vietnam and abroad.",
     cta="Email me", about_h="About me",
@@ -74,7 +76,7 @@ EN = dict(
 VI = dict(
     lang="vi", base="../", title="Vu Le Thanh, quản trị hệ thống và lập trình",
     desc="Quản trị hệ thống và lập trình viên tự do tại Đà Nẵng. Máy chủ, code, bảo trì và bảo mật, một người lo trọn.",
-    skip="Tới nội dung chính", menu="menu", nav=[("about", "giới thiệu"), ("experience", "kinh nghiệm"), ("skills", "kỹ năng"), ("uiux", "UI/UX"), ("model", "mô hình mẫu"), ("work", "sản phẩm"), ("contact", "liên hệ")],
+    skip="Tới nội dung chính", menu="menu", theme=("Chuyển sang nền ", "sáng", "tối"), nav=[("about", "giới thiệu"), ("experience", "kinh nghiệm"), ("skills", "kỹ năng"), ("uiux", "UI/UX"), ("model", "mô hình mẫu"), ("work", "sản phẩm"), ("contact", "liên hệ")],
     lead="Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.",
     sub="Bốn năm làm IT. Sống ở Đà Nẵng, làm việc với khách hàng trong và ngoài nước.",
     cta="Gửi email", about_h="Về tôi",
@@ -150,7 +152,7 @@ def way(d, cls="w"):
     return f'<path class="{cls}" d="{d}" marker-end="url(#{"ga" if "g" in cls else "a"})"/>'
 
 
-MARKS = '<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9dada4"/></marker><marker id="ga" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#8fd0a8"/></marker></defs>'
+MARKS = '<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" class="am"/></marker><marker id="ga" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" class="ag"/></marker></defs>'
 
 
 def wide(d):
@@ -185,7 +187,7 @@ def page(t):
     links = "".join(f'<li><a href="#{i}">{escape(n)}</a></li>' for i, n in t["nav"])
     cur = lambda l: ' aria-current="page"' if l == t["lang"] else ""
     return f"""<!doctype html>
-<html lang="{t['lang']}">
+<html lang="{t['lang']}" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -198,16 +200,17 @@ def page(t):
 <meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}">
 <meta property="og:image" content="https://thanhvu8520.github.io/img/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1512">
+<script>try{{if(localStorage.theme=="light"){{document.documentElement.dataset.theme="light";document.querySelector("[name=theme-color]").content="#f4f6f2"}}}}catch(e){{}}</script>
 <link rel="icon" href="{b}img/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
-<link rel="stylesheet" href="{b}style.css">
+<link rel="stylesheet" href="{b}style.css?v={CSS}">
 </head>
 <body>
 <a class="skip" href="#about">{e(t['skip'])}</a>
 <header class="wrap">
 <nav><details class="menu"><summary>{e(t['menu'])}</summary><ul>{links}</ul></details><ul class="bar">{links}</ul>
-<div class="langs"><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
+<div class="langs"><button class="theme" type="button" hidden><span class="sr">{e(t["theme"][0])}</span><span class="to-light">{e(t["theme"][1])}</span><span class="to-dark">{e(t["theme"][2])}</span></button><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
 <div class="hero">
 <div><h1>Vu Le Thanh</h1>
 <p class="lead">{e(t['lead'])}</p>
@@ -241,7 +244,10 @@ def page(t):
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
 <dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd><a href="tel:{TEL}">{TEL_SHOWN}</a></dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
 </main>
-<script>document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
+<script>
+const root=document.documentElement,btn=document.querySelector(".theme");btn.hidden=false;
+btn.addEventListener("click",()=>{{const t=root.dataset.theme=="light"?"dark":"light";root.dataset.theme=t;document.querySelector("[name=theme-color]").content=t=="light"?"#f4f6f2":"#0f1512";try{{localStorage.theme=t}}catch(e){{}}}});
+document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
 </body>
 </html>
 """
