@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds index.html (English) and vi/index.html (Vietnamese). Edit the text below, then run: python3 src/build.py"""
 import re
+import setups
 from hashlib import md5
 from html import escape
 from pathlib import Path
@@ -48,14 +49,15 @@ EN = dict(
           ("Set up", "A clean VPS with key-only sign-in, only the ports it needs, Docker, HTTPS and automatic security updates."),
           ("Protect", "Daily backups off the server, one test restore, and alerts for downtime, disk space and expiring certificates."),
           ("Every month", "Updates, a backup check, and a short written report of what changed.")],
-    model_h="A sample setup for a business website",
-    model_intro="This is what I would propose for a company that depends on its website. It is an example, not a client’s system.",
+    model_h="Sample setups",
+    model_intro="What I would propose for four common needs. These are examples, not a client’s system.",
+    model_tab="Business website", model_when="One server, easy to look after, enough for most companies.", ui=("Previous", "Next", "Pause", "Play"),
     d=dict(alt="Visitors pass through Cloudflare to the live server, which holds the HTTPS proxy, the website and the database. New code is tested, goes to a staging copy, and reaches the live server after the client approves. The live server sends backups to another provider and is monitored.",
            v=("Visitors", ["phone, computer"]), cf=("Cloudflare", ["DNS, caching,", "blocks bad traffic"]), live="Live server", live2="key sign-in over VPN, web ports only",
            px=("HTTPS proxy", ["certificates"]), app=("Website", ["in Docker"]), db=("Database", ["not public"]), bk=("Backups", ["daily, encrypted,", "another provider"]),
            git=("New code", ["on GitHub"]), ci=("Tests, build", ["automatic, with a", "security scan"]), st=("Staging copy", ["same setup, private address"]), ok="you approve", short=["alerts to me", "and to you"], mon=("Monitoring", ["downtime, disk, certificate:", "alerts to me and to you"])),
     model=["Filters bad traffic before it reaches the server.", "Each part runs separately.", "The database is closed to the internet.", "You see every change before it goes live.", "Restores are tested, not only backups.", "Alerts for downtime, disk space and certificates."],
-    sec_h="Security, layer by layer",
+    sec_h="Website security",
     sec=[("Edge", "Cloudflare blocks attack traffic and repeated sign-in attempts. The server accepts web traffic only from Cloudflare."),
          ("Server", "No password sign-in. Admin access only through a VPN, and security updates install themselves."),
          ("Website", "Two-factor sign-in for admins. Passwords and keys are kept out of the code."),
@@ -102,14 +104,15 @@ VI = dict(
           ("Dựng", "Một VPS sạch, chỉ đăng nhập bằng khóa, chỉ mở cổng cần dùng, có Docker, HTTPS và tự cập nhật bảo mật."),
           ("Bảo vệ", "Backup hằng ngày ra ngoài máy chủ, một lần khôi phục thử, và cảnh báo khi web ngừng chạy, ổ đĩa đầy hoặc chứng chỉ sắp hết hạn."),
           ("Hằng tháng", "Cập nhật, kiểm tra backup, và một báo cáo ngắn về những gì đã thay đổi.")],
-    model_h="Mô hình mẫu cho website doanh nghiệp",
-    model_intro="Cách tôi sẽ đề xuất cho một công ty sống nhờ website. Đây là ví dụ, không phải hệ thống của khách hàng nào.",
+    model_h="Mô hình mẫu",
+    model_intro="Cách tôi sẽ đề xuất cho bốn nhu cầu thường gặp. Đây là ví dụ, không phải hệ thống của khách hàng nào.",
+    model_tab="Website doanh nghiệp", model_when="Một máy chủ, dễ chăm sóc, đủ cho phần lớn công ty.", ui=("Trước", "Sau", "Tạm dừng", "Tự chạy"),
     d=dict(alt="Khách truy cập đi qua Cloudflare tới máy chủ chính, nơi có proxy HTTPS, website và cơ sở dữ liệu. Code mới được kiểm thử, lên bản chạy thử, và chỉ lên máy chủ chính khi khách hàng duyệt. Máy chủ chính gửi backup sang nhà cung cấp khác và được giám sát.",
            v=("Khách truy cập", ["điện thoại, máy tính"]), cf=("Cloudflare", ["DNS, bộ nhớ đệm,", "chặn truy cập xấu"]), live="Máy chủ chính", live2="vào bằng khóa qua VPN, chỉ mở cổng web",
            px=("Proxy HTTPS", ["chứng chỉ"]), app=("Website", ["trong Docker"]), db=("Dữ liệu", ["chỉ nội bộ"]), bk=("Backup", ["hằng ngày, mã hóa,", "nhà cung cấp khác"]),
            git=("Code mới", ["trên GitHub"]), ci=("Kiểm thử, build", ["tự động, kèm", "quét lỗ hổng"]), st=("Bản chạy thử", ["cấu hình giống hệt, địa chỉ riêng"]), ok="bạn duyệt", short=["báo cho tôi", "và bạn"], mon=("Giám sát", ["web, ổ đĩa, chứng chỉ:", "báo cho tôi và bạn"])),
     model=["Lọc truy cập xấu trước khi tới máy chủ.", "Mỗi phần chạy tách riêng.", "Cơ sở dữ liệu không mở ra internet.", "Bạn xem mọi thay đổi trước khi lên thật.", "Có thử khôi phục, không chỉ sao lưu.", "Báo khi web ngừng, đầy ổ đĩa, sắp hết chứng chỉ."],
-    sec_h="Bảo mật theo từng lớp",
+    sec_h="Bảo mật website",
     sec=[("Vòng ngoài", "Cloudflare chặn tấn công và việc dò mật khẩu. Máy chủ chỉ nhận truy cập web đi qua Cloudflare."),
          ("Máy chủ", "Không đăng nhập bằng mật khẩu. Chỉ quản trị qua VPN, bản vá bảo mật tự cài."),
          ("Website", "Quản trị viên đăng nhập hai lớp. Mật khẩu và khóa không nằm trong code."),
@@ -181,6 +184,51 @@ PHONE = (f'<span class="phone"><a href="tel:{TEL}">{TEL_SHOWN}</a><span class="c
     for n, u in CHATS) + "</span></span>")
 
 
+ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="{0}"/></svg>'
+DRAW = setups.drawings(box, dot, way, MARKS, escape)
+
+
+def slides(t):
+    """All sample setups in one row that scrolls sideways. It works by swiping alone; the script adds the buttons and the automatic turn."""
+    e, more = escape, setups.VI if t["lang"] == "vi" else setups.EN
+    items = [(t["model_tab"], t["model_when"], wide(t["d"]) + narrow(t["d"]), t["model"])] + [(d["tab"], d["when"], "".join(f(d)), d["legend"]) for f, d in zip(DRAW, more)]
+    tabs = "".join(f'<button type="button"{" aria-current=true" if i == 0 else ""}>{e(x[0])}</button>' for i, x in enumerate(items))
+    prev, nxt, pause, play = t["ui"]
+    ctl = (f'<button type="button" class="prev" aria-label="{prev}" title="{prev}">{ARROW.format("M15 5l-7 7 7 7")}</button>'
+           f'<button type="button" class="play" aria-label="{pause}" title="{pause}" data-pause="{pause}" data-play="{play}">{ARROW.format("M9 6v12M15 6v12")}{ARROW.format("M8 5.5v13l10.500-6.500z")}</button>'
+           f'<button type="button" class="next" aria-label="{nxt}" title="{nxt}">{ARROW.format("M9 5l7 7-7 7")}</button>')
+    row = "".join(f'<li><h3 class="sr">{e(n)}</h3><p class="when">{e(w)}</p><figure>{svg}</figure><ol class="legend">{"".join(f"<li>{e(x)}</li>" for x in xs)}</ol></li>' for n, w, svg, xs in items)
+    return f'<div class="slides full"><div class="pick" hidden><div class="tabs">{tabs}</div><div class="ctl">{ctl}</div></div><ul class="track" tabindex="0" aria-label="{e(t["model_h"])}">{row}</ul></div>'
+
+
+SLIDE_JS = """
+const box=document.querySelector(".slides"),track=box.querySelector(".track"),tabs=[...box.querySelectorAll(".tabs button")],play=box.querySelector(".play"),wideOk=matchMedia("(min-width:1021px)"),calm=matchMedia("(prefers-reduced-motion:reduce)");
+const SECONDS=10;let at=0,step=1,left=SECONDS,on=true,seen=false,goal=null,tries=0;
+/* On phones the drawings differ in height, so the row takes the height of the one in view. */
+const fit=()=>track.style.height=wideOk.matches?"":track.children[at].offsetHeight+"px";
+const go=i=>{at=goal=i;tries=0;left=SECONDS;tabs.forEach((b,k)=>k==i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));track.scrollTo({left:i*track.clientWidth,behavior:calm.matches?"auto":"smooth"})};
+const run=v=>{on=v;left=SECONDS;box.classList.toggle("off",!v);play.title=v?play.dataset.pause:play.dataset.play;play.setAttribute("aria-label",play.title)};
+const auto=()=>play.hidden=!wideOk.matches||calm.matches;auto();wideOk.addEventListener("change",auto);calm.addEventListener("change",auto);
+box.querySelector(".pick").hidden=false;
+tabs.forEach((b,i)=>b.addEventListener("click",()=>{run(false);go(i)}));
+box.querySelector(".prev").addEventListener("click",()=>{run(false);go((at+tabs.length-1)%tabs.length)});
+box.querySelector(".next").addEventListener("click",()=>{run(false);go((at+1)%tabs.length)});
+play.addEventListener("click",()=>run(!on));
+track.addEventListener("pointerdown",()=>{goal=null;run(false)});track.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){goal=null;run(false)}},{passive:true});
+/* Changing the height while the row is still moving would stop it halfway, so this waits until it has settled. */
+const settle=()=>{const i=Math.round(track.scrollLeft/track.clientWidth);
+/* A quick second click can be swallowed by the end of the first move: ask again instead of giving up. */
+if(goal!=null&&i!=goal&&tries++<3){track.scrollTo({left:goal*track.clientWidth,behavior:calm.matches?"auto":"smooth"});return}
+goal=null;if(i!=at){at=i;left=SECONDS;tabs.forEach((b,k)=>k==i?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))}fit()};
+let still;if("onscrollend" in window)track.addEventListener("scrollend",settle);else track.addEventListener("scroll",()=>{clearTimeout(still);still=setTimeout(settle,300)},{passive:true});
+let width=track.clientWidth;addEventListener("resize",()=>{fit();if(track.clientWidth!=width){width=track.clientWidth;track.scrollTo({left:at*width,behavior:"instant"})}});
+fit();document.fonts.ready.then(fit);
+new IntersectionObserver(x=>seen=x[0].isIntersecting,{threshold:.4}).observe(track);
+/* Turns one way, then back. Waits while someone is pointing at a drawing, using the keyboard here, or looking elsewhere. */
+setInterval(()=>{if(!on||play.hidden||!seen||document.hidden||track.matches(":hover")||box.querySelector(":focus-visible:not(.play)"))return;if(--left>0)return;if(!tabs[at+step])step=-step;go(at+step)},1000);
+"""
+
+
 def page(t):
     e = escape
     b = t["base"]
@@ -236,8 +284,7 @@ def page(t):
 {''.join(f'<li><b>{e(h)}</b><span>{e(x)}</span></li>' for h, x in t['plan'])}
 </ol></div></div></section>
 <section id="model"><div class="wrap"><h2>{e(t['model_h'])}</h2><p class="intro lead2">{e(t['model_intro'])}</p>
-<figure class="full">{wide(t['d'])}{narrow(t['d'])}</figure>
-<ol class="legend full">{''.join(f'<li>{e(x)}</li>' for x in t['model'])}</ol>
+{slides(t)}
 <h3 class="sec">{e(t['sec_h'])}</h3><dl class="tools sec">{''.join(f'<div><dt>{e(h)}</dt><dd>{e(x)}</dd></div>' for h, x in t['sec'])}</dl></div></section>
 <section id="contact" class="end"><div class="wrap"><h2>{e(t['end_h'])}</h2><div><p class="big">{e(t['end'])}</p>
 <dl><dt>{t['dl'][0]}</dt><dd><a href="mailto:{MAIL}">{MAIL}</a></dd><dt>{t['dl'][1]}</dt><dd>{PHONE}</dd><dt>{t['dl'][2]}</dt><dd><a href="https://github.com/thanhvu8520">thanhvu8520</a></dd></dl></div></div></section>
@@ -245,7 +292,7 @@ def page(t):
 <script>
 const root=document.documentElement,btn=document.querySelector(".theme");const tip=()=>btn.title=btn.innerText.trim();btn.hidden=false;tip();
 btn.addEventListener("click",()=>{{const t=root.dataset.theme=="light"?"dark":"light";root.dataset.theme=t;document.querySelector("[name=theme-color]").content=t=="light"?"#f4f6f2":"#0f1512";tip();try{{localStorage.theme=t}}catch(e){{}}}});
-document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false))</script>
+document.querySelectorAll(".menu a").forEach(a=>a.addEventListener("click",()=>a.closest("details").open=false));{SLIDE_JS}</script>
 </body>
 </html>
 """

@@ -64,6 +64,14 @@ section>.wrap>div>.layers:first-child{border-top:0}.layers:first-child>.layer:fi
 .dia .n{fill:var(--accent)}.dia .nt{font:500 15px var(--mono);fill:var(--bg)}
 .legend{list-style:none;counter-reset:n;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
 .legend li{color:var(--muted);line-height:26px;counter-increment:n;position:relative;padding-left:42px}.legend li::before{content:counter(n);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--bg);font:500 15px/26px var(--mono);text-align:center}
+/* Sample setups: one row that scrolls sideways, one setup in view at a time. */
+.slides{min-width:0;margin-top:12px}.track{position:relative;align-items:start;overflow-y:hidden;display:grid;grid-auto-flow:column;grid-auto-columns:100%;column-gap:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;list-style:none;padding:0}.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.track>li{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;position:relative}
+.when{color:var(--muted);margin:22px 0 30px}
+.pick:not([hidden]){display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 28px;border-bottom:1px solid var(--line)}.tabs{display:flex;flex-wrap:wrap;gap:0 28px}.ctl{display:flex;margin-right:-11px}
+.pick button{min-height:44px;padding:0;border:0;background:none;color:var(--muted);font:400 14.5px/1.4 var(--mono);cursor:pointer}.pick button:hover{color:var(--text)}.tabs [aria-current]{color:var(--text);box-shadow:inset 0 -2px var(--accent)}
+.ctl button{width:44px;align-items:center;justify-content:center}.ctl button:not([hidden]){display:inline-flex}.off .play .ico:first-child,.slides:not(.off) .play .ico:last-child{display:none}
+@media(max-width:620px){.ctl{display:none}}
 .sec{margin-top:40px}h3.sec{line-height:1.5}
 .legend p{color:var(--muted);margin-top:6px}
 
