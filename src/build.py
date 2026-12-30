@@ -20,9 +20,9 @@ EN = dict(
     skip="Skip to content", menu="menu", theme=("Switch to ", "light", "dark"), nav=[("about", "about"), ("skills", "skills"), ("experience", "experience"), ("work", "work"), ("plan", "how we start"), ("contact", "contact")],
     lead="System administrator who also writes the code. I set up the server, build what runs on it, and stay to look after both.",
     sub="Four years in IT. Based in Da Nang, Vietnam, working with clients in Vietnam and abroad.",
-    cta="Email me", about_h="About me",
+    cta="Email me", me="Portrait of Vu Le Thanh", about_h="About me",
     about=["I run a company’s network and servers full-time, and build websites and apps for clients. When something breaks, you don’t have to work out whether to call the developer or the hosting person.",
-           "I use AI coding tools and I’m open about that. They make me faster. Tests, a staging copy and my own check in the browser decide what goes live."],
+           "Nothing goes live without tests, a staging copy and my own check in the browser."],
     exp_h="Experience",
     exp_intro="Four years in IT. Today I do two jobs side by side.",
     exp=[("System administrator", "Software company, full-time",
@@ -74,9 +74,9 @@ VI = dict(
     skip="Tới nội dung chính", menu="menu", theme=("Chuyển sang nền ", "sáng", "tối"), nav=[("about", "giới thiệu"), ("skills", "kỹ năng"), ("experience", "kinh nghiệm"), ("work", "sản phẩm"), ("plan", "cách bắt đầu"), ("contact", "liên hệ")],
     lead="Quản trị hệ thống, và cũng là người viết code. Tôi dựng máy chủ, làm ra thứ chạy trên đó, rồi ở lại chăm sóc cả hai.",
     sub="Bốn năm làm IT. Sống ở Đà Nẵng, làm việc với khách hàng trong và ngoài nước.",
-    cta="Gửi email", about_h="Về tôi",
+    cta="Gửi email", me="Ảnh chân dung Vu Le Thanh", about_h="Về tôi",
     about=["Tôi vận hành mạng và máy chủ toàn thời gian cho một công ty, đồng thời làm website và ứng dụng cho khách hàng riêng. Khi có sự cố, bạn không phải đoán nên gọi lập trình viên hay bên hosting.",
-           "Tôi dùng công cụ AI và nói thẳng điều đó. AI giúp tôi nhanh hơn, còn thứ gì được lên thật là do kiểm thử, bản chạy thử và chính tôi mở trình duyệt ra xem."],
+           "Mọi thứ lên thật đều phải qua kiểm thử, bản chạy thử và chính tôi mở trình duyệt ra xem."],
     exp_h="Kinh nghiệm",
     exp_intro="Bốn năm làm IT. Hiện tôi làm song song hai vai trò.",
     exp=[("Quản trị hệ thống", "Công ty phần mềm, toàn thời gian",
@@ -262,8 +262,9 @@ def page(t):
 <nav><details class="menu"><summary>{e(t['menu'])}</summary><ul>{links}</ul></details><ul class="bar">{links}</ul>
 <div class="langs"><button class="theme" type="button" hidden>{SUN}{MOON}<span class="sr">{e(t["theme"][0])}<span class="to-light">{e(t["theme"][1])}</span><span class="to-dark">{e(t["theme"][2])}</span></span></button><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
 <div class="hero">
-<div><h1>Vu Le Thanh</h1>
-<p class="lead">{e(t['lead'])}</p>
+<h1>Vu Le Thanh</h1>
+<img class="me" src="{t['base']}img/me.jpg" alt="{e(t['me'])}" width="640" height="800">
+<div><p class="lead">{e(t['lead'])}</p>
 <p class="sub">{e(t['sub'])}</p>
 <p class="act"><a class="btn" href="mailto:{MAIL}">{e(t['cta'])}</a>{PHONE}</p></div>
 </div>

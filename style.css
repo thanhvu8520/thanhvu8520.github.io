@@ -22,6 +22,8 @@ nav a,summary{display:inline-flex;align-items:center;min-height:44px}
 
 .hero{padding-block:clamp(72px,13vh,136px) clamp(72px,12vh,120px)}
 h1{font:500 clamp(42px,9vw,128px)/1 var(--mono);letter-spacing:-.065em;word-spacing:-.22em;margin-bottom:28px}
+/* The portrait stands beside the name; on phones the text runs full width below both. */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 288px;grid-template-rows:auto 1fr;column-gap:56px;align-items:start}.me{grid-area:1/2/span 2;display:block;width:100%;height:auto;border:1px solid var(--line)}
 .lead{font-size:clamp(20px,2.1vw,30px);line-height:1.4;max-width:28em;text-wrap:pretty}
 .sub{color:var(--muted);max-width:33em;margin-top:18px}
 .act{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:34px;font:500 15.5px/1.3 var(--mono)}
@@ -88,6 +90,7 @@ section>.wrap>div>.layers:first-child{border-top:0}.layers:first-child>.layer:fi
  .menu ul{display:grid;position:absolute;left:0;right:0;top:100%;background:var(--panel);border:1px solid var(--line);padding:8px 20px;gap:0;z-index:2}.menu ul a{display:flex}
  .hero{padding-block:56px 64px}
  h1{font-size:clamp(42px,12.6vw,84px);margin-bottom:20px}
+ .hero{grid-template-columns:minmax(0,1fr) 190px;column-gap:32px}
  section{padding-block:56px}section>.wrap,.layer,.rules{grid-template-columns:minmax(0,1fr)}
  .rules{gap:30px}.work{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
  .plan li{grid-template-columns:minmax(0,1fr);gap:2px}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -97,3 +100,4 @@ section>.wrap>div>.layers:first-child{border-top:0}.layers:first-child>.layer:fi
 @media(max-width:620px){.legend{grid-template-columns:minmax(0,1fr);gap:16px}.tools div{grid-template-columns:minmax(0,1fr)}.exp ul{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:480px){.end dl{grid-template-columns:1fr;gap:0}.end dd{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:620px){.hero{grid-template-columns:minmax(0,1fr) clamp(96px,31vw,150px);column-gap:20px}.me{grid-row:1;margin-bottom:26px}.hero h1{align-self:center;line-height:1.04}.hero>div{grid-column:1/-1}}
