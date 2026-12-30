@@ -45,7 +45,7 @@ section>.wrap>div>.layers:first-child{border-top:0}.layers:first-child>.layer:fi
 .plan{list-style:none;padding:0}.plan li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:24px;padding-block:18px;border-bottom:1px solid var(--line)}.plan li:first-child{padding-top:0}
 .plan b{font:500 15.5px/1.7 var(--mono);color:var(--accent)}
 
-.layer ul{padding-left:1.1em}.layer li+li{margin-top:6px}.layer li::marker{color:var(--muted)}
+.exp .layer{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:32px}.exp ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;color:var(--muted)}.exp b{display:block;font-weight:600;color:var(--text);margin-bottom:3px}
 .lead2{font-size:18.5px;line-height:1.7}
 
 /* Sample setup. Numbers on the drawing match the list under it. */
@@ -79,6 +79,6 @@ section>.wrap>div>.layers:first-child{border-top:0}.layers:first-child>.layer:fi
  .plan li{grid-template-columns:minmax(0,1fr);gap:2px}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1020px){.wide{display:none}.narrow{display:block;max-width:420px}.narrow .s{font-size:14.7px}}
-@media(max-width:620px){.legend{grid-template-columns:minmax(0,1fr);gap:26px}}
+@media(max-width:620px){.legend{grid-template-columns:minmax(0,1fr);gap:26px}.exp ul{grid-template-columns:minmax(0,1fr);gap:20px}}
 @media(max-width:480px){.end dl{grid-template-columns:1fr;gap:0}.end dd{margin-bottom:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

@@ -25,13 +25,18 @@ EN = dict(
     exp_h="Experience",
     exp_intro="Four years in IT. Today I do two jobs side by side.",
     exp=[("System administrator", "Software company, full-time",
-          ["Run the office network, Wi-Fi, VPN, staff accounts and laptops.",
-           "Watch the network and servers in Grafana, with alerts to Telegram.",
-           "Wrote the device inventory in the company’s internal system: staff confirm what they hold, and IT sees who hasn’t answered and reminds them."]),
+          [("Network and internet lines", "Run an office network with a pair of routers that cover for each other, several internet lines, a separate VLAN for each group, and VPN for remote staff."),
+           ("Security policy", "Bring browser security settings based on the CIS benchmark to staff laptops: research, a small test group, then the wider rollout."),
+           ("Accounts and access", "Give new staff the access their role needs, take it back when they leave or change project, and manage Macs remotely."),
+           ("Monitoring and incidents", "Watch the network and servers in Grafana, with alerts to Telegram. When something breaks, use the data to find the cause, not only restart it."),
+           ("Planned changes", "Before a firewall change or a system move, write down the risk, the before and after, how to test it and how to undo it."),
+           ("Evaluating tools", "Testing Wazuh for security monitoring, and listing its upkeep, backup and restore work before recommending it."),
+           ("Asset management", "Wrote the device inventory in the company’s internal system: staff confirm what they hold, and IT sees who hasn’t answered and reminds them."),
+           ("Reporting to managers", "Write short reports in plain words: the problem, the options and what I recommend.")]),
          ("Freelance developer", "Clients in Vietnam, Australia and New Zealand",
-          ["WordPress sites for a restaurant, an accounting firm, an interior designer, a contractor and a film producer.",
-           "Moved LHBdesign from WordPress to Next.js, with its hosting and backups.",
-           "A desktop app for Windows, with automatic tests and builds."])],
+          [("Websites", "WordPress sites for a restaurant, an accounting firm, an interior designer, a contractor and a film producer."),
+           ("Moving systems", "Moved LHBdesign from WordPress to Next.js, with its hosting and backups."),
+           ("Desktop app", "Runs on Windows, with automatic tests and builds.")])],
     ux_h="UI/UX", ux_intro="I design for the person who has to use the screen every day, often someone who isn’t technical.",
     ux=[("Drafts before code", "I draw the screens first and compare several directions. For one desktop app I made six before building any of them."),
         ("Forms that explain themselves", "On a company’s internal system I added help notes and marked the required fields on leave, overtime, equipment and repair requests."),
@@ -86,13 +91,18 @@ VI = dict(
     exp_h="Kinh nghiệm",
     exp_intro="Bốn năm làm IT. Hiện tôi làm song song hai vai trò.",
     exp=[("Quản trị hệ thống", "Công ty phần mềm, toàn thời gian",
-          ["Vận hành mạng văn phòng, Wi-Fi, VPN, tài khoản và máy của nhân viên.",
-           "Theo dõi mạng và máy chủ bằng Grafana, cảnh báo về Telegram.",
-           "Viết phần kiểm kê thiết bị cho hệ thống nội bộ: nhân viên tự xác nhận máy mình đang giữ, IT thấy ai chưa trả lời và gửi nhắc."]),
+          [("Mạng và đường truyền", "Vận hành mạng văn phòng với cặp router dự phòng cho nhau, nhiều đường internet, VLAN riêng cho từng nhóm và VPN cho người làm từ xa."),
+           ("Chính sách bảo mật", "Đưa cấu hình bảo mật trình duyệt theo chuẩn CIS vào máy nhân viên: nghiên cứu, thử trên nhóm nhỏ, rồi triển khai rộng hơn."),
+           ("Tài khoản và quyền truy cập", "Cấp quyền theo đúng vai trò cho người mới, thu hồi khi họ nghỉ việc hoặc chuyển dự án, và quản lý máy Mac từ xa."),
+           ("Giám sát và xử lý sự cố", "Theo dõi mạng và máy chủ bằng Grafana, cảnh báo về Telegram. Khi có sự cố, dùng số liệu để tìm nguyên nhân, không chỉ khởi động lại."),
+           ("Thay đổi có kế hoạch", "Trước khi sửa firewall hay chuyển hệ thống, viết rõ rủi ro, trước và sau khác gì, cách kiểm tra và cách quay lại."),
+           ("Đánh giá công cụ mới", "Đang thử nghiệm Wazuh để giám sát bảo mật, liệt kê việc bảo trì, sao lưu và khôi phục trước khi đề xuất dùng."),
+           ("Quản lý tài sản", "Viết phần kiểm kê thiết bị cho hệ thống nội bộ: nhân viên tự xác nhận máy mình đang giữ, IT thấy ai chưa trả lời và gửi nhắc."),
+           ("Báo cáo cho quản lý", "Viết báo cáo ngắn bằng lời dễ hiểu: vấn đề là gì, có những phương án nào và tôi đề xuất gì.")]),
          ("Lập trình viên tự do", "Khách hàng ở Việt Nam, Úc và New Zealand",
-          ["Website WordPress cho nhà hàng, công ty kế toán, đơn vị nội thất, nhà thầu và đơn vị làm phim.",
-           "Chuyển LHBdesign từ WordPress sang Next.js, lo cả hosting và backup.",
-           "Ứng dụng desktop cho Windows, có kiểm thử và build tự động."])],
+          [("Website", "WordPress cho nhà hàng, công ty kế toán, đơn vị nội thất, nhà thầu và đơn vị làm phim."),
+           ("Chuyển hệ thống", "Chuyển LHBdesign từ WordPress sang Next.js, lo cả hosting và backup."),
+           ("Ứng dụng desktop", "Chạy trên Windows, có kiểm thử và build tự động.")])],
     ux_h="UI/UX", ux_intro="Tôi thiết kế cho người phải dùng màn hình đó mỗi ngày, thường là người không rành kỹ thuật.",
     ux=[("Vẽ trước, code sau", "Tôi dựng màn hình mẫu và so sánh vài hướng trước. Với một ứng dụng desktop, tôi làm sáu hướng rồi mới bắt đầu xây."),
         ("Biểu mẫu tự giải thích", "Trên hệ thống nội bộ của một công ty, tôi thêm chú thích và đánh dấu ô bắt buộc cho đơn nghỉ phép, tăng ca, xin thiết bị và sửa chữa."),
@@ -225,8 +235,8 @@ def page(t):
 </header>
 <main>
 <section id="about"><div class="wrap"><h2>{e(t['about_h'])}</h2><div class="about">{''.join(f'<p>{e(p)}</p>' for p in t['about'])}</div></div></section>
-<section id="experience"><div class="wrap"><h2>{e(t['exp_h'])}</h2><div><p class="intro lead2">{e(t['exp_intro'])}</p><div class="layers">
-{''.join(f'<div class="layer"><div><h3>{e(n)}</h3><p class="muted">{e(o)}</p></div><ul>{"".join(f"<li>{e(x)}</li>" for x in xs)}</ul></div>' for n, o, xs in t['exp'])}
+<section id="experience"><div class="wrap"><h2>{e(t['exp_h'])}</h2><div><p class="intro lead2">{e(t['exp_intro'])}</p><div class="layers exp">
+{''.join(f'<div class="layer"><div><h3>{e(n)}</h3><p class="muted">{e(o)}</p></div><ul>{"".join(f"<li><b>{e(h)}</b>{e(x)}</li>" for h, x in xs)}</ul></div>' for n, o, xs in t['exp'])}
 </div></div></div></section>
 <section id="skills"><div class="wrap"><h2>{e(t['skills_h'])}</h2><div><div class="layers">
 {''.join(f'<div class="layer"><div><h3>{e(h)}</h3><p class="muted">{e(s)}</p></div><p>{e(x)}</p></div>' for h, s, x in t['skills'])}
