@@ -8,6 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = md5((ROOT / "style.css").read_bytes()).hexdigest()[:8]    # so browsers fetch the new styles after a change
+ME = md5((ROOT / "img/me.jpg").read_bytes()).hexdigest()[:8]    # the same for the portrait
 MAIL, TEL, TEL_SHOWN = "thanhvu8520@gmail.com", "+84359810198", "+84 35 981 0198"
 
 SITES = [("lhb", "LHBdesign", "https://lhbdesign.studio/"), ("saigon60s", "Saigon ’60s", "https://saigon60s.co.nz/"),
@@ -263,7 +264,7 @@ def page(t):
 <div class="langs"><button class="theme" type="button" hidden>{SUN}{MOON}<span class="sr">{e(t["theme"][0])}<span class="to-light">{e(t["theme"][1])}</span><span class="to-dark">{e(t["theme"][2])}</span></span></button><a href="{en_href}" lang="en" hreflang="en" title="English"{cur('en')}>EN</a><a href="{vi_href}" lang="vi" hreflang="vi" title="Tiếng Việt"{cur('vi')}>VI</a></div></nav>
 <div class="hero">
 <h1>Vu Le Thanh</h1>
-<img class="me" src="{t['base']}img/me.jpg" alt="{e(t['me'])}" width="640" height="800">
+<img class="me" src="{t['base']}img/me.jpg?v={ME}" alt="{e(t['me'])}" width="640" height="800">
 <div><p class="lead">{e(t['lead'])}</p>
 <p class="sub">{e(t['sub'])}</p>
 <p class="act"><a class="btn" href="mailto:{MAIL}">{e(t['cta'])}</a>{PHONE}</p></div>
